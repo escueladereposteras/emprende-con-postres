@@ -982,92 +982,134 @@
 
     <!-- Vanilla JS Interactivity -->
     <script>
-        // 1. COUNTDOWN TIMER (Cookie & LocalStorage with reset on cookie clearing)
-        function getCookie(name) {
-            const matches = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
-            return matches ? decodeURIComponent(matches[1]) : null;
-        }
-
-        function setCookie(name, value, days) {
-            const d = new Date();
-            d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
-            const expires = "expires=" + d.toUTCString();
-            document.cookie = `${name}=${encodeURIComponent(value)};${expires};path=/;SameSite=Lax`;
-        }
-
-        const hours24InMs = 24 * 3600 * 1000;
-        const cookieKey = "pastry_offer_deadline_v1";
-        let targetTimeStr = getCookie(cookieKey) || localStorage.getItem(cookieKey);
-        let targetTime = targetTimeStr ? parseInt(targetTimeStr, 10) : NaN;
-
-        if (isNaN(targetTime) || targetTime <= Date.now()) {
-            targetTime = Date.now() + hours24InMs;
-            setCookie(cookieKey, targetTime.toString(), 7);
-            localStorage.setItem(cookieKey, targetTime.toString());
-        } else {
-            setCookie(cookieKey, targetTime.toString(), 7);
-            localStorage.setItem(cookieKey, targetTime.toString());
-        }
-
-        function updateTimer() {
-            const now = Date.now();
-            const difference = targetTime - now;
-            if (difference <= 0) {
-                document.getElementById("timer-hours").innerText = "00";
-                document.getElementById("timer-minutes").innerText = "00";
-                document.getElementById("timer-seconds").innerText = "00";
-                return;
+        // 1. COUNTDOWN TIMER (Cookie & LocalStorage with persistent 24h cycle)
+        (function() {
+            function getCookie(name) {
+                try {
+                    const matches = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+                    return matches ? decodeURIComponent(matches[1]) : null;
+                } catch(e) {
+                    return null;
+                }
             }
-            const totalSeconds = Math.floor(difference / 1000);
-            const h = Math.floor(totalSeconds / 3600);
-            const m = Math.floor((totalSeconds % 3600) / 60);
-            const s = totalSeconds % 60;
-            const formattedH = String(h).padStart(2, "0");
-            const formattedM = String(m).padStart(2, "0");
-            const formattedS = String(s).padStart(2, "0");
-            document.getElementById("timer-hours").innerText = formattedH;
-            document.getElementById("timer-minutes").innerText = formattedM;
-            document.getElementById("timer-seconds").innerText = formattedS;
-            const topTimer = document.getElementById("top-timer");
-            if (topTimer) {
-                topTimer.innerText = formattedH + ":" + formattedM + ":" + formattedS;
+
+            function setCookie(name, value, days) {
+                try {
+                    const d = new Date();
+                    d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+                    const expires = "expires=" + d.toUTCString();
+                    document.cookie = `${name}=${encodeURIComponent(value)};${expires};path=/;SameSite=Lax`;
+                } catch(e) {}
             }
-            document.querySelectorAll(".version-timer").forEach(el => {
-                el.innerText = formattedH + ":" + formattedM + ":" + formattedS;
-            });
-        }
-        updateTimer();
-        setInterval(updateTimer, 1000);
+
+            const hours24InMs = 24 * 3600 * 1000;
+            const cookieKey = "pastry_offer_deadline_v1";
+            let targetTime = NaN;
+
+            try {
+                const targetTimeStr = getCookie(cookieKey) || localStorage.getItem(cookieKey);
+                targetTime = targetTimeStr ? parseInt(targetTimeStr, 10) : NaN;
+            } catch(e) {}
+
+            if (isNaN(targetTime) || targetTime <= Date.now()) {
+                targetTime = Date.now() + hours24InMs;
+                setCookie(cookieKey, targetTime.toString(), 7);
+                try { localStorage.setItem(cookieKey, targetTime.toString()); } catch(e) {}
+            } else {
+                setCookie(cookieKey, targetTime.toString(), 7);
+                try { localStorage.setItem(cookieKey, targetTime.toString()); } catch(e) {}
+            }
+
+            function updateTimer() {
+                try {
+                    const now = Date.now();
+                    const difference = targetTime - now;
+                    
+                    if (difference <= 0) {
+                        const zeroTime = "00:00:00";
+                        const topTimer = document.getElementById("top-timer");
+                        if (topTimer) topTimer.textContent = zeroTime;
+                        
+                        document.querySelectorAll(".version-timer").forEach(el => {
+                            if (el) el.textContent = zeroTime;
+                        });
+                        return;
+                    }
+                    
+                    const totalSeconds = Math.floor(difference / 1000);
+                    const h = Math.floor(totalSeconds / 3600);
+                    const m = Math.floor((totalSeconds % 3600) / 60);
+                    const s = totalSeconds % 60;
+                    
+                    const formattedH = String(h).padStart(2, "0");
+                    const formattedM = String(m).padStart(2, "0");
+                    const formattedS = String(s).padStart(2, "0");
+                    const timeString = formattedH + ":" + formattedM + ":" + formattedS;
+                    
+                    // Update header announcement timer
+                    const topTimer = document.getElementById("top-timer");
+                    if (topTimer) {
+                        topTimer.textContent = timeString;
+                    }
+                    
+                    // Update all offer urgency badges
+                    document.querySelectorAll(".version-timer").forEach(el => {
+                        if (el) el.textContent = timeString;
+                    });
+
+                    // Update optional individual unit displays if present
+                    const elH = document.getElementById("timer-hours");
+                    if (elH) elH.textContent = formattedH;
+                    const elM = document.getElementById("timer-minutes");
+                    if (elM) elM.textContent = formattedM;
+                    const elS = document.getElementById("timer-seconds");
+                    if (elS) elS.textContent = formattedS;
+                } catch (err) {
+                    console.error("Timer update error:", err);
+                }
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        })();
 
         // 2. FAQ ACCORDION INTERACTIVITY
-        let activeFaq = 0;
+        let activeFaqIndex = 0; // First FAQ open by default
+
         function toggleFaq(idx) {
-            const answers = [0,1,2,3,4,5].map(i => document.getElementById('faq-answer-' + i));
-            const toggles = [0,1,2,3,4,5].map(i => document.getElementById('faq-toggle-' + i));
-            
-            if (activeFaq === idx) {
-                answers[idx].classList.add('hidden');
-                answers[idx].classList.remove('block');
-                toggles[idx].innerText = '+';
-                toggles[idx].classList.add('text-[#D84A75]/60');
-                toggles[idx].classList.remove('text-[#D84A75]');
-                activeFaq = null;
-            } else {
-                if (activeFaq !== null && answers[activeFaq]) {
-                    answers[activeFaq].classList.add('hidden');
-                    answers[activeFaq].classList.remove('block');
-                    toggles[activeFaq].innerText = '+';
-                    toggles[activeFaq].classList.add('text-[#D84A75]/60');
-                    toggles[activeFaq].classList.remove('text-[#D84A75]');
+            const totalFaqs = 6;
+            const isClosing = (activeFaqIndex === idx);
+
+            for (let i = 0; i < totalFaqs; i++) {
+                const answerEl = document.getElementById('faq-answer-' + i);
+                const toggleEl = document.getElementById('faq-toggle-' + i);
+
+                if (!answerEl || !toggleEl) continue;
+
+                if (i === idx && !isClosing) {
+                    // Open clicked FAQ
+                    answerEl.classList.remove('hidden');
+                    answerEl.classList.add('block');
+                    toggleEl.textContent = '×';
+                    toggleEl.classList.remove('text-[#D84A75]/60');
+                    toggleEl.classList.add('text-[#D84A75]');
+                } else {
+                    // Close other FAQs (or close clicked FAQ if already open)
+                    answerEl.classList.add('hidden');
+                    answerEl.classList.remove('block');
+                    toggleEl.textContent = '+';
+                    toggleEl.classList.add('text-[#D84A75]/60');
+                    toggleEl.classList.remove('text-[#D84A75]');
                 }
-                answers[idx].classList.remove('hidden');
-                answers[idx].classList.add('block');
-                toggles[idx].innerText = '×';
-                toggles[idx].classList.remove('text-[#D84A75]/60');
-                toggles[idx].classList.add('text-[#D84A75]');
-                activeFaq = idx;
             }
+
+            activeFaqIndex = isClosing ? null : idx;
         }
+
+        // Initialize FAQ on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleFaq(0);
+        });
     </script>
 </body>
 </html>
