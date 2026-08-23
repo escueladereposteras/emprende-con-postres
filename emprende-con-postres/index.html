@@ -146,48 +146,144 @@
         </div>
     </section>
 
-    <!-- 3. SECCIÓN DE DOLORES (¿TE IDENTIFICAS?) -->
-    <section class="py-16 px-4 sm:px-6 bg-[#FAF6F0] border-y border-[#EFE8E1]">
-        <div class="max-w-5xl mx-auto text-center">
-            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-8">
-                ¿Te suena familiar algo de esto?
+    <!-- 3. SECCIÓN: CATÁLOGO DE PROYECTOS INCLUIDOS (SMOOTH INFINITE SLIDER) -->
+    <section class="py-16 bg-[#FAF6F0] border-y border-[#EFE8E1] text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto mb-10 px-4 sm:px-6">
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-3">
+                Desde postres en vasito hasta <span class="font-serif italic text-[#D84A75] block sm:inline">pasteles y tartas de alta demanda</span>
             </h2>
+            <p class="text-sm sm:text-base text-[#635650] max-w-xl mx-auto leading-relaxed">
+                En el recetario te enseño paso a paso desde las opciones más rápidas y económicas para empezar hoy mismo, hasta las delicias más cotizadas que se venden rapidísimo.
+            </p>
+        </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-left">
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_16px_rgba(42,36,33,0.03)] hover:shadow-md transition-all duration-300 hover:border-[#EE6C8A]/40 flex flex-col">
-                    <div class="w-8 h-8 rounded-full bg-[#FAF6F0] text-[#D84A75] font-serif font-bold text-sm flex items-center justify-center mb-4 border border-[#EFE8E1] shrink-0">1</div>
-                    <h3 class="font-sans font-bold text-base text-[#2A2421] mb-2 leading-snug">El dinero nunca alcanza a fin de mes</h3>
-                    <p class="text-sm text-[#635650] leading-relaxed font-normal">Estiras el sueldo a más no poder y nunca te queda nada para darte un gusto o ahorrar para tu familia.</p>
+        <!-- Continuous Smooth Auto-Sliding Showcase -->
+        <div class="w-full overflow-hidden relative py-3">
+            <!-- Subtle edge fades for smooth blending -->
+            <div class="absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-[#FAF6F0] to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-[#FAF6F0] to-transparent z-10 pointer-events-none"></div>
+
+            <div class="animate-marquee flex gap-4 sm:gap-6 items-center">
+                <!-- Group 1 -->
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en Vaso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres en Vaso</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Alta rotación</span>
+                    </div>
                 </div>
 
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_16px_rgba(42,36,33,0.03)] hover:shadow-md transition-all duration-300 hover:border-[#EE6C8A]/40 flex flex-col">
-                    <div class="w-8 h-8 rounded-full bg-[#FAF6F0] text-[#D84A75] font-serif font-bold text-sm flex items-center justify-center mb-4 border border-[#EFE8E1] shrink-0">2</div>
-                    <h3 class="font-sans font-bold text-base text-[#2A2421] mb-2 leading-snug">Tus postres caseros no te dan ganancias</h3>
-                    <p class="text-sm text-[#635650] leading-relaxed font-normal">Te encanta hornear, pero cuando intentas vender no sabes cómo costear ni tener un margen de ganancia real.</p>
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1GD8cfwcFcwO9e99_CDr872x1xNRm9X90" alt="Cheesecakes y Tartas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Cheesecakes y Tartas</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Los más pedidos</span>
+                    </div>
                 </div>
 
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_16px_rgba(42,36,33,0.03)] hover:shadow-md transition-all duration-300 hover:border-[#EE6C8A]/40 flex flex-col">
-                    <div class="w-8 h-8 rounded-full bg-[#FAF6F0] text-[#D84A75] font-serif font-bold text-sm flex items-center justify-center mb-4 border border-[#EFE8E1] shrink-0">3</div>
-                    <h3 class="font-sans font-bold text-base text-[#2A2421] mb-2 leading-snug">Los trabajos fuera de casa te alejan de tu hogar</h3>
-                    <p class="text-sm text-[#635650] leading-relaxed font-normal">No quieres un horario de oficina de 10 horas que te impida ver crecer a tus hijos y disfrutar de tu tiempo.</p>
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tortas Húmedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Tortas Húmedas</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Clásico rentable</span>
+                    </div>
                 </div>
 
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_16px_rgba(42,36,33,0.03)] hover:shadow-md transition-all duration-300 hover:border-[#EE6C8A]/40 flex flex-col">
-                    <div class="w-8 h-8 rounded-full bg-[#FAF6F0] text-[#D84A75] font-serif font-bold text-sm flex items-center justify-center mb-4 border border-[#EFE8E1] shrink-0">4</div>
-                    <h3 class="font-sans font-bold text-base text-[#2A2421] mb-2 leading-snug">Recetas de internet que fallan y hacen perder dinero</h3>
-                    <p class="text-sm text-[#635650] leading-relaxed font-normal">Gastas en mantequilla, chocolate y harina para que el postre se baje, quede seco o no tenga consistencia comercial.</p>
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres Fríos sin Horno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres Fríos</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Fácil y rápido</span>
+                    </div>
                 </div>
 
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_16px_rgba(42,36,33,0.03)] hover:shadow-md transition-all duration-300 hover:border-[#EE6C8A]/40 flex flex-col">
-                    <div class="w-8 h-8 rounded-full bg-[#FAF6F0] text-[#D84A75] font-serif font-bold text-sm flex items-center justify-center mb-4 border border-[#EFE8E1] shrink-0">5</div>
-                    <h3 class="font-sans font-bold text-base text-[#2A2421] mb-2 leading-snug">Cursos costosos y teóricos que no van al grano</h3>
-                    <p class="text-sm text-[#635650] leading-relaxed font-normal">Te enseñan técnicas complejas de restaurante que nadie compra en tu vecindario en lugar de postres prácticos y rentables.</p>
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Galletas y Brownies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Brownies y Galletas</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Demanda semanal</span>
+                    </div>
                 </div>
 
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_16px_rgba(42,36,33,0.03)] hover:shadow-md transition-all duration-300 hover:border-[#EE6C8A]/40 flex flex-col">
-                    <div class="w-8 h-8 rounded-full bg-[#FAF6F0] text-[#D84A75] font-serif font-bold text-sm flex items-center justify-center mb-4 border border-[#EFE8E1] shrink-0">6</div>
-                    <h3 class="font-sans font-bold text-base text-[#2A2421] mb-2 leading-snug">Quieres un ingreso extra sin matarte trabajando</h3>
-                    <p class="text-sm text-[#635650] leading-relaxed font-normal">Quieres un negocio noble y dulce que puedas manejar desde tu propia cocina, a tus tiempos y sin descuidar tu vida.</p>
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1E0C1inOSNS4YMWjHN5KtZQyUPNa3_51C" alt="Postres de Temporada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres de Temporada</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Línea premium</span>
+                    </div>
+                </div>
+
+                <!-- Group 2 (Duplicate for smooth infinite marquee) -->
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en Vaso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres en Vaso</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Alta rotación</span>
+                    </div>
+                </div>
+
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1GD8cfwcFcwO9e99_CDr872x1xNRm9X90" alt="Cheesecakes y Tartas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Cheesecakes y Tartas</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Los más pedidos</span>
+                    </div>
+                </div>
+
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tortas Húmedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Tortas Húmedas</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Clásico rentable</span>
+                    </div>
+                </div>
+
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres Fríos sin Horno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres Fríos</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Fácil y rápido</span>
+                    </div>
+                </div>
+
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Galletas y Brownies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Brownies y Galletas</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Demanda semanal</span>
+                    </div>
+                </div>
+
+                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
+                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                        <img src="https://lh3.googleusercontent.com/d/1E0C1inOSNS4YMWjHN5KtZQyUPNa3_51C" alt="Postres de Temporada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
+                    </div>
+                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
+                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres de Temporada</h4>
+                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Línea premium</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -330,150 +426,7 @@
         </div>
     </section>
 
-    <!-- 7. SECCIÓN: CATÁLOGO DE PROYECTOS INCLUIDOS (SMOOTH INFINITE SLIDER) -->
-    <section class="py-16 bg-[#FAF6F0] border-t border-[#EFE8E1] text-center overflow-hidden">
-        <div class="max-w-4xl mx-auto mb-10 px-4 sm:px-6">
-            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-3">
-                Desde postres en vasito hasta <span class="font-serif italic text-[#D84A75] block sm:inline">pasteles y tartas de alta demanda</span>
-            </h2>
-            <p class="text-sm sm:text-base text-[#635650] max-w-xl mx-auto leading-relaxed">
-                En el recetario te enseño paso a paso desde las opciones más rápidas y económicas para empezar hoy mismo, hasta las delicias más cotizadas que se venden rapidísimo.
-            </p>
-        </div>
-
-        <!-- Continuous Smooth Auto-Sliding Showcase -->
-        <div class="w-full overflow-hidden relative py-3">
-            <!-- Subtle edge fades for smooth blending -->
-            <div class="absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-[#FAF6F0] to-transparent z-10 pointer-events-none"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-[#FAF6F0] to-transparent z-10 pointer-events-none"></div>
-
-            <div class="animate-marquee flex gap-4 sm:gap-6 items-center">
-                <!-- Group 1 -->
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en Vaso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres en Vaso</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Alta rotación</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1GD8cfwcFcwO9e99_CDr872x1xNRm9X90" alt="Cheesecakes y Tartas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Cheesecakes y Tartas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Los más pedidos</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tortas Húmedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Tortas Húmedas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Clásico rentable</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres Fríos sin Horno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres Fríos</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Fácil y rápido</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Galletas y Brownies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Brownies y Galletas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Demanda semanal</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1E0C1inOSNS4YMWjHN5KtZQyUPNa3_51C" alt="Postres de Temporada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres de Temporada</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Línea premium</span>
-                    </div>
-                </div>
-
-                <!-- Group 2 (Duplicate for smooth infinite marquee) -->
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en Vaso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres en Vaso</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Alta rotación</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1GD8cfwcFcwO9e99_CDr872x1xNRm9X90" alt="Cheesecakes y Tartas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Cheesecakes y Tartas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Los más pedidos</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tortas Húmedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Tortas Húmedas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Clásico rentable</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres Fríos sin Horno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres Fríos</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Fácil y rápido</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Galletas y Brownies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Brownies y Galletas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Demanda semanal</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1E0C1inOSNS4YMWjHN5KtZQyUPNa3_51C" alt="Postres de Temporada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres de Temporada</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Línea premium</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 8. SECCIÓN: TESTIMONIOS Y RESEÑAS -->
+    <!-- 7. SECCIÓN: TESTIMONIOS Y RESEÑAS -->
     <section class="py-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
         <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-3">
             Resultados felices <span class="font-serif italic text-[#D84A75]">con nuestro recetario</span>
