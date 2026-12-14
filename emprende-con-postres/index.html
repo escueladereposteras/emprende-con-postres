@@ -24,7 +24,7 @@
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Prata&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
     
     <!-- Meta Pixel Code -->
@@ -809,8 +809,6 @@
         </div>
     </section>
 
-
-
     <!-- 10. SECCIÓN: GARANTÍA DE 7 DÍAS -->
     <section class="py-16 px-4 sm:px-6 max-w-3xl mx-auto text-center">
         <div class="w-14 h-14 mx-auto rounded-full bg-[#FAF6F0] border border-[#EFE8E1] flex items-center justify-center mb-5 text-[#D84A75] shadow-xs text-2xl">
@@ -937,95 +935,80 @@
 
     <!-- Vanilla JS Interactivity -->
     <script>
-        // 1. COUNTDOWN TIMER (Cookie & LocalStorage with persistent 24h cycle)
+        // 1. COUNTDOWN TIMER (Persisted in localStorage; stays at 00:00:00 once expired until browser data is cleared)
         (function() {
-            function getCookie(name) {
-                try {
-                    const matches = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
-                    return matches ? decodeURIComponent(matches[1]) : null;
-                } catch(e) {
-                    return null;
-                }
-            }
-
-            function setCookie(name, value, days) {
-                try {
-                    const d = new Date();
-                    d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
-                    const expires = "expires=" + d.toUTCString();
-                    document.cookie = `${name}=${encodeURIComponent(value)};${expires};path=/;SameSite=Lax`;
-                } catch(e) {}
-            }
-
             const hours24InMs = 24 * 3600 * 1000;
-            const cookieKey = "pastry_offer_deadline_v1";
+            const storageKey = "pastry_offer_deadline_v2";
             let targetTime = NaN;
 
             try {
-                const targetTimeStr = getCookie(cookieKey) || localStorage.getItem(cookieKey);
-                targetTime = targetTimeStr ? parseInt(targetTimeStr, 10) : NaN;
-            } catch(e) {}
-
-            if (isNaN(targetTime) || targetTime <= Date.now()) {
+                const stored = window.localStorage.getItem(storageKey);
+                if (stored !== null) {
+                    const parsed = parseInt(stored, 10);
+                    if (!isNaN(parsed)) {
+                        targetTime = parsed;
+                    }
+                }
+                if (isNaN(targetTime)) {
+                    targetTime = Date.now() + hours24InMs;
+                    window.localStorage.setItem(storageKey, targetTime.toString());
+                }
+            } catch (e) {
                 targetTime = Date.now() + hours24InMs;
-                setCookie(cookieKey, targetTime.toString(), 7);
-                try { localStorage.setItem(cookieKey, targetTime.toString()); } catch(e) {}
-            } else {
-                setCookie(cookieKey, targetTime.toString(), 7);
-                try { localStorage.setItem(cookieKey, targetTime.toString()); } catch(e) {}
+            }
+
+            let timerInterval = null;
+
+            function renderTime(formattedH, formattedM, formattedS) {
+                const timeString = formattedH + ":" + formattedM + ":" + formattedS;
+
+                const topTimer = document.getElementById("top-timer");
+                if (topTimer) {
+                    topTimer.textContent = timeString;
+                }
+
+                document.querySelectorAll(".version-timer").forEach(function(el) {
+                    if (el) el.textContent = timeString;
+                });
+
+                const elH = document.getElementById("timer-hours");
+                if (elH) elH.textContent = formattedH;
+                const elM = document.getElementById("timer-minutes");
+                if (elM) elM.textContent = formattedM;
+                const elS = document.getElementById("timer-seconds");
+                if (elS) elS.textContent = formattedS;
             }
 
             function updateTimer() {
                 try {
-                    const now = Date.now();
-                    const difference = targetTime - now;
-                    
-                    if (difference <= 0) {
-                        const zeroTime = "00:00:00";
-                        const topTimer = document.getElementById("top-timer");
-                        if (topTimer) topTimer.textContent = zeroTime;
-                        
-                        document.querySelectorAll(".version-timer").forEach(el => {
-                            if (el) el.textContent = zeroTime;
-                        });
-                        return;
-                    }
-                    
-                    const totalSeconds = Math.floor(difference / 1000);
-                    const h = Math.floor(totalSeconds / 3600);
-                    const m = Math.floor((totalSeconds % 3600) / 60);
-                    const s = totalSeconds % 60;
-                    
-                    const formattedH = String(h).padStart(2, "0");
-                    const formattedM = String(m).padStart(2, "0");
-                    const formattedS = String(s).padStart(2, "0");
-                    const timeString = formattedH + ":" + formattedM + ":" + formattedS;
-                    
-                    // Update header announcement timer
-                    const topTimer = document.getElementById("top-timer");
-                    if (topTimer) {
-                        topTimer.textContent = timeString;
-                    }
-                    
-                    // Update all offer urgency badges
-                    document.querySelectorAll(".version-timer").forEach(el => {
-                        if (el) el.textContent = timeString;
-                    });
+                    const difference = targetTime - Date.now();
 
-                    // Update optional individual unit displays if present
-                    const elH = document.getElementById("timer-hours");
-                    if (elH) elH.textContent = formattedH;
-                    const elM = document.getElementById("timer-minutes");
-                    if (elM) elM.textContent = formattedM;
-                    const elS = document.getElementById("timer-seconds");
-                    if (elS) elS.textContent = formattedS;
+                    if (difference <= 0) {
+                        renderTime("00", "00", "00");
+                        if (timerInterval !== null) {
+                            clearInterval(timerInterval);
+                            timerInterval = null;
+                        }
+                        return true;
+                    }
+
+                    const totalSeconds = Math.floor(difference / 1000);
+                    const formattedH = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+                    const formattedM = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+                    const formattedS = String(totalSeconds % 60).padStart(2, "0");
+
+                    renderTime(formattedH, formattedM, formattedS);
+                    return false;
                 } catch (err) {
                     console.error("Timer update error:", err);
+                    return false;
                 }
             }
 
-            updateTimer();
-            setInterval(updateTimer, 1000);
+            const alreadyExpired = updateTimer();
+            if (!alreadyExpired) {
+                timerInterval = setInterval(updateTimer, 1000);
+            }
         })();
 
         // 2. FAQ ACCORDION INTERACTIVITY
@@ -1060,11 +1043,6 @@
 
             activeFaqIndex = isClosing ? null : idx;
         }
-
-        // Initialize FAQ on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            toggleFaq(0);
-        });
     </script>
 </body>
 </html>
