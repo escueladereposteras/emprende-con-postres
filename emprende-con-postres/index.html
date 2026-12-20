@@ -1,1048 +1,1393 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recetario Maestro — +160 Postres Listos Para Vender Todo el Año</title>
-    <meta name="description" content="La guía completa y sin rodeos con más de 160 recetas probadas de postres rentables para transformar tu cocina en una fuente de ingresos constante.">
-    
-    <!-- Tailwind CSS Play CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
-                        serif: ['"Playfair Display"', '"Prata"', 'Georgia', 'serif'],
-                        accent: ['"Inter"', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaPack Postres para Emprender - Dulce Negocio</title>
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lobster&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+            serif: ["Playfair Display", "Georgia", "serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+            cursive: ["Lobster", "cursive"],
+          }
         }
-    </script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Prata&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
-    
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1342339014701440');
-      fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
-    
-    <!-- Custom Style for Typography -->
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        :root {
-            --bg-primary: #FAFAF7;
-            --bg-secondary: #FFFFFF;
-            --bg-accent: #FAF6F0;
-            --text-primary: #2A2421;
-            --text-secondary: #635650;
-            --text-muted: #8C7B75;
-            --brand-primary: #EE6C8A;
-            --brand-secondary: #D84A75;
-            --btn-cta: #FF5900;
-            --btn-cta-hover: #E04E00;
-            --btn-text: #FFFFFF;
-            --accent-badge: #FFD000;
-            --border-color: #EFE8E1;
-        }
-        .font-serif {
-            font-family: "Playfair Display", "Prata", Georgia, serif !important;
-        }
-        .font-sans {
-            font-family: "Montserrat", system-ui, sans-serif !important;
-        }
-        .font-accent {
-            font-family: "Inter", system-ui, sans-serif !important;
-        }
-        @keyframes marquee {
-            0% {
-                transform: translateX(0%);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 35s linear infinite;
-            will-change: transform;
-        }
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-9px);
-            }
-        }
-        .animate-float {
-            animation: float 3.5s ease-in-out infinite;
-        }
-        input:focus, button:focus {
-            outline: none;
-        }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Keyframe Animations matching React motion */
+    @keyframes marquee {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+    .animate-marquee-loop {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+
+    @keyframes blink-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .animate-blink-slow {
+      animation: blink-slow 2.5s ease-in-out infinite;
+    }
+
+    /* Selection styling */
+    ::selection {
+      background-color: #fbcfe8;
+      color: #9d174d;
+    }
+
+    /* Accordion transition utility */
+    .faq-answer-container {
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease-out;
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1342339014701440');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
 </head>
-<body class="bg-[#FAFAF7] text-[#2A2421] font-sans antialiased selection:bg-[#EE6C8A]/20 selection:text-[#2A2421] overflow-x-hidden">
-    <!-- Meta Pixel noscript -->
-    <noscript>
-        <img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=1342339014701440&ev=PageView&noscript=1"
-            alt=""
-        />
-    </noscript>
+<body class="font-sans antialiased text-neutral-800 bg-white">
+  <!-- Meta Pixel Code (noscript) -->
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1342339014701440&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code (noscript) -->
 
-    <!-- 0. ANNOUNCEMENT BAR -->
-    <div class="bg-[#EE6C8A] text-white py-2.5 px-4 text-center text-xs sm:text-sm font-medium tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm">
-        <svg class="w-4 h-4 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-8a2 2 0 00-2-2H6a2 2 0 00-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v2M12 8v2M17 8v2M7 4h.01M12 4h.01M17 4h.01"></path></svg>
-        <span class="tracking-wider font-semibold">
-            Esta oferta termina en: <span id="top-timer" class="font-mono font-bold">23:59:59</span>
-        </span>
-        <svg class="w-4 h-4 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 1010 10 3.5 3.5 0 01-5-5 3.5 3.5 0 01-5-5zm-3.5 7h.01M8.5 15h.01M15.5 15h.01M12 12h.01"></path></svg>
-    </div>
+  <!-- MAIN SCROLL CONTAINER -->
+  <main>
 
-    <!-- 1. SECCIÓN PRINCIPAL (HEADER HERO) -->
-    <header class="pt-10 pb-8 px-4 sm:px-6 max-w-4xl mx-auto text-center flex flex-col items-center">
-        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-normal leading-[1.18] tracking-tight text-[#2A2421] max-w-3xl mb-5">
-            +160 recetas de postres listos para vender todo el año
+    <!-- HERO SECTION (No sticky navigation bar or header above, starts directly here) -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-rose-50 via-pink-50/30 to-white pt-16 pb-16 md:pt-24 md:pb-20">
+      <!-- Decorative background elements -->
+      <div class="absolute top-0 left-1/4 -translate-x-1/2 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-1/3 right-10 w-80 h-80 bg-rose-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <!-- Headline -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-bold tracking-tight text-black leading-tight max-w-4xl mx-auto">
+          Emprende y gana dinero vendiendo postres desde casa <span class="underline decoration-pink-500 decoration-4 underline-offset-4">sin utensilios costosos</span>
         </h1>
 
-        <p class="text-base sm:text-lg md:text-[19px] text-[#635650] max-w-2xl leading-relaxed font-normal mb-8">
-            Postres en vaso, cheesecakes, tortas frías, galletas gourmet y más. Explicados paso a paso para emprender con éxito
+        <!-- Subheadline -->
+        <p class="text-base sm:text-lg md:text-xl text-black max-w-2xl mx-auto mt-6 leading-relaxed">
+          Aprende el paso a paso para generar ingresos desde tu cocina con recetas sencillas, de bajo costo y listas para vender
         </p>
 
-        <!-- Mockup Image -->
-        <div class="w-[70%] sm:w-full max-w-md mx-auto mb-6 px-2 flex justify-center">
+        <!-- Mockup Graphic -->
+        <div class="relative max-w-xl mx-auto mt-10 md:mt-12 group">
+          <div class="relative">
             <img
-                src="https://lh3.googleusercontent.com/d/1_o2Yu6Uni5MWEzVKS8IxbUTuJhNbdrZl"
-                alt="Recetario Maestro de +160 Postres"
-                referrerpolicy="no-referrer"
-                class="w-full h-auto object-contain drop-shadow-[0_12px_28px_rgba(42,36,33,0.12)] transition-transform duration-500 hover:scale-[1.02] animate-float"
-                onerror="this.src='https://docs.google.com/uc?export=view&id=1_o2Yu6Uni5MWEzVKS8IxbUTuJhNbdrZl'"
+              src="https://lh3.googleusercontent.com/d/1mSvsbeM2inTlTpHuV8j--eZJrbdzvoMW"
+              alt="Ebook Bundle Mockup MegaPack Dulce Negocio"
+              class="w-full h-auto object-contain"
+              referrerpolicy="no-referrer"
             />
-        </div>
-    </header>
-
-    <!-- 2. SECCIÓN DE OFERTA EXQUISITA Y PERSUASIVA (HERO PRICING CARD) -->
-    <section class="px-4 sm:px-6 pb-16 max-w-xl mx-auto">
-        <div class="bg-white border border-[#EFE8E1] rounded-[28px] p-6 sm:p-9 md:p-10 shadow-[0_18px_45px_rgba(42,36,33,0.06)] flex flex-col items-center text-center relative overflow-hidden">
             
-            <!-- Main CTA Button -->
-            <a
-                href="#oferta"
-                onclick="event.preventDefault(); document.getElementById('oferta').scrollIntoView({ behavior: 'smooth' });"
-                class="w-full py-4 sm:py-5 px-6 rounded-full bg-[#FF5900] hover:bg-[#E04E00] text-white font-bold text-sm sm:text-base tracking-[0.1em] uppercase shadow-[0_14px_32px_rgba(255,89,0,0.35)] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 border-2 border-[#E04E00] mb-4 cursor-pointer"
-            >
-                <span>DESCARGAR RECETARIO</span>
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </a>
-
-            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-[13px] text-[#635650] font-medium w-full">
-                <span>Pago único</span>
-                <span class="text-[#EE6C8A]">•</span>
-                <span>Acceso inmediato</span>
-                <span class="text-[#EE6C8A]">•</span>
-                <span>Acceso de por vida</span>
+            <!-- Overlay badge with star rating -->
+            <div class="absolute -bottom-4 -right-4 sm:-right-6 bg-white border border-pink-100 shadow-lg px-4 py-3 rounded-2xl flex flex-col items-center z-10">
+              <div class="flex gap-0.5 mb-1 text-amber-400">
+                <i data-lucide="star" class="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-current"></i>
+                <i data-lucide="star" class="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-current"></i>
+              </div>
+              <span class="text-[10px] sm:text-xs font-bold text-neutral-700">+2.397 Alumnas felices</span>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- 3. SECCIÓN: CATÁLOGO DE PROYECTOS INCLUIDOS (SMOOTH INFINITE SLIDER) -->
-    <section class="py-16 bg-[#FAF6F0] border-y border-[#EFE8E1] text-center overflow-hidden">
-        <div class="max-w-4xl mx-auto mb-10 px-4 sm:px-6">
-            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-3">
-                Desde postres en vasito hasta <span class="font-serif italic text-[#D84A75] block sm:inline">pasteles y tartas de alta demanda</span>
-            </h2>
-            <p class="text-sm sm:text-base text-[#635650] max-w-xl mx-auto leading-relaxed">
-                En el recetario te enseño paso a paso desde las opciones más rápidas y económicas para empezar hoy mismo, hasta las delicias más cotizadas que se venden rapidísimo.
-            </p>
+
+    <!-- QUALIFICATION SECTION -->
+    <section class="bg-gradient-to-b from-white to-pink-50/20 pt-[30px] pb-20 md:pb-24 relative overflow-hidden">
+      <!-- Decorative side accent blur -->
+      <div class="absolute top-1/2 right-0 -translate-y-1/2 w-64 h-64 bg-pink-100/40 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+        <!-- Header Block -->
+        <div class="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-black leading-tight">
+            Esto es perfecto para ti si...
+          </h2>
         </div>
 
-        <!-- Continuous Smooth Auto-Sliding Showcase -->
-        <div class="w-full overflow-hidden relative py-3">
-            <!-- Subtle edge fades for smooth blending -->
-            <div class="absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-[#FAF6F0] to-transparent z-10 pointer-events-none"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-[#FAF6F0] to-transparent z-10 pointer-events-none"></div>
-
-            <div class="animate-marquee flex gap-4 sm:gap-6 items-center">
-                <!-- Group 1 -->
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en Vaso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres en Vaso</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Alta rotación</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1GD8cfwcFcwO9e99_CDr872x1xNRm9X90" alt="Cheesecakes y Tartas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Cheesecakes y Tartas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Los más pedidos</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tortas Húmedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Tortas Húmedas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Clásico rentable</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres Fríos sin Horno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres Fríos</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Fácil y rápido</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Galletas y Brownies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Brownies y Galletas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Demanda semanal</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1E0C1inOSNS4YMWjHN5KtZQyUPNa3_51C" alt="Postres de Temporada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres de Temporada</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Línea premium</span>
-                    </div>
-                </div>
-
-                <!-- Group 2 (Duplicate for smooth infinite marquee) -->
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en Vaso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres en Vaso</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Alta rotación</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1GD8cfwcFcwO9e99_CDr872x1xNRm9X90" alt="Cheesecakes y Tartas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Cheesecakes y Tartas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Los más pedidos</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tortas Húmedas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Tortas Húmedas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Clásico rentable</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres Fríos sin Horno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres Fríos</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Fácil y rápido</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Galletas y Brownies" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Brownies y Galletas</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Demanda semanal</span>
-                    </div>
-                </div>
-
-                <div class="w-[200px] sm:w-[230px] md:w-[250px] shrink-0 bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-[0_6px_20px_rgba(42,36,33,0.04)] hover:shadow-lg transition-all duration-300 flex flex-col group text-center">
-                    <div class="aspect-[4/3] overflow-hidden bg-gray-100 relative">
-                        <img src="https://lh3.googleusercontent.com/d/1E0C1inOSNS4YMWjHN5KtZQyUPNa3_51C" alt="Postres de Temporada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" referrerpolicy="no-referrer" />
-                    </div>
-                    <div class="p-3.5 text-center flex flex-col justify-center flex-grow">
-                        <h4 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] line-clamp-1 mb-1">Postres de Temporada</h4>
-                        <span class="text-[11px] font-semibold text-[#D84A75] tracking-wide">Línea premium</span>
-                    </div>
-                </div>
+        <!-- Qualifications Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          
+          <!-- Card 1 -->
+          <div class="bg-white border border-pink-100 rounded-xl sm:rounded-2xl p-4 sm:p-8 flex items-center gap-3 sm:gap-5 shadow-sm">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-50 rounded-lg sm:rounded-xl flex items-center justify-center text-pink-500">
+                <i data-lucide="compass" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]"></i>
+              </div>
             </div>
+            <div>
+              <h3 class="text-sm sm:text-lg font-sans font-normal text-neutral-800 leading-snug">
+                Has pensado en emprender pero no sabes con qué receta empezar
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="bg-white border border-pink-100 rounded-xl sm:rounded-2xl p-4 sm:p-8 flex items-center gap-3 sm:gap-5 shadow-sm">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-50 rounded-lg sm:rounded-xl flex items-center justify-center text-pink-500">
+                <i data-lucide="home" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]"></i>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-lg font-sans font-normal text-neutral-800 leading-snug">
+                Quieres trabajar desde la comodidad de tu casa y tener más tiempo con tus hijos
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="bg-white border border-pink-100 rounded-xl sm:rounded-2xl p-4 sm:p-8 flex items-center gap-3 sm:gap-5 shadow-sm">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-50 rounded-lg sm:rounded-xl flex items-center justify-center text-pink-500">
+                <i data-lucide="trending-up" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]"></i>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-lg font-sans font-normal text-neutral-800 leading-snug">
+                Tienes un negocio y quieres aumentar tus ganancias y tu menú
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="bg-white border border-pink-100 rounded-xl sm:rounded-2xl p-4 sm:p-8 flex items-center gap-3 sm:gap-5 shadow-sm">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-50 rounded-lg sm:rounded-xl flex items-center justify-center text-pink-500">
+                <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]"></i>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-lg font-sans font-normal text-neutral-800 leading-snug">
+                Quieres aprender a hacer postres deliciosos, económicos y rentables
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="bg-white border border-pink-100 rounded-xl sm:rounded-2xl p-4 sm:p-8 flex items-center gap-3 sm:gap-5 shadow-sm">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-50 rounded-lg sm:rounded-xl flex items-center justify-center text-pink-500">
+                <i data-lucide="piggy-bank" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]"></i>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-lg font-sans font-normal text-neutral-800 leading-snug">
+                Quieres tener ingresos extra pero cuentas con bajo presupuesto para emprender
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="bg-white border border-pink-100 rounded-xl sm:rounded-2xl p-4 sm:p-8 flex items-center gap-3 sm:gap-5 shadow-sm">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-50 rounded-lg sm:rounded-xl flex items-center justify-center text-pink-500">
+                <i data-lucide="share-2" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]"></i>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-lg font-sans font-normal text-neutral-800 leading-snug">
+                Quieres vender desde las redes sociales
+              </h3>
+            </div>
+          </div>
+
         </div>
+
+        <!-- Bottom Banner -->
+        <div class="mt-12 bg-gradient-to-r from-pink-600 to-rose-500 rounded-2xl border border-pink-500 shadow-lg shadow-pink-200/60 p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="w-10 h-10 bg-white rounded-full shadow-sm flex items-center justify-center text-pink-600 flex-shrink-0 mx-auto sm:mx-0">
+            <i data-lucide="award" class="w-5.5 h-5.5"></i>
+          </div>
+          <p class="text-base sm:text-lg text-white font-medium">
+            No necesitas hornos profesionales ni ingredientes costosos. ¡Puedes empezar hoy mismo con los utensilios que ya tienes en tu propia cocina!
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. SECCIÓN: BENEFICIOS (CUADRANTE 2x2) -->
-    <section class="py-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] leading-tight mb-4 max-w-2xl mx-auto">
-            El negocio dulce y rentable que <span class="font-serif italic text-[#D84A75] block sm:inline">genera ingresos todo el año</span>
-        </h2>
-        <p class="text-base sm:text-[17px] text-[#635650] max-w-2xl mx-auto leading-relaxed mb-12 font-normal">
-            La repostería es de los pocos negocios que requiere muy poca inversión, se vende a excelente precio y tiene clientes buscando comprar durante todo el año.
-        </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 sm:p-8 shadow-[0_6px_22px_rgba(42,36,33,0.03)] hover:shadow-lg transition-all duration-300 hover:border-[#EE6C8A]/50 flex flex-col justify-between group">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-bold text-[#2A2421] bg-[#FFD000] px-3 py-1 rounded-full uppercase tracking-wider shadow-xs flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-[#2A2421]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0 0l-4-4m4 4l4-4M3 2v6a3 3 0 003 3h0a3 3 0 003-3V2M6 11v11M18 2v10a3 3 0 01-3 3h0a3 3 0 01-3-3V2"></path></svg>
-                            Inversión Mínima
-                        </span>
-                        <span class="font-serif text-[#EE6C8A] font-medium text-lg">01</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-[22px] font-normal text-[#2A2421] mb-3 group-hover:text-[#D84A75] transition-colors">Bajo costo para comenzar</h3>
-                    <p class="text-sm sm:text-[15px] text-[#635650] leading-relaxed font-normal">Con los utensilios que ya tienes en casa y pocos ingredientes. Sin maquinaria industrial, sin locales costosos y sin gastos fijos.</p>
-                </div>
-            </div>
+    <!-- INTRODUCTION SECTION (SLIDER MARQUEE) -->
+    <section class="bg-gradient-to-b from-white to-rose-50/30 pt-[50px] pb-20 md:pb-24 relative overflow-hidden">
+      <!-- Decorative side accent blur -->
+      <div class="absolute top-1/2 left-10 w-72 h-72 bg-pink-100/20 rounded-full blur-3xl pointer-events-none"></div>
 
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 sm:p-8 shadow-[0_6px_22px_rgba(42,36,33,0.03)] hover:shadow-lg transition-all duration-300 hover:border-[#EE6C8A]/50 flex flex-col justify-between group">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-bold text-[#2A2421] bg-[#FFD000] px-3 py-1 rounded-full uppercase tracking-wider shadow-xs flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-[#2A2421]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-8a2 2 0 00-2-2H6a2 2 0 00-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v2M12 8v2M17 8v2M7 4h.01M12 4h.01M17 4h.01"></path></svg>
-                            100% Desde Tu Cocina
-                        </span>
-                        <span class="font-serif text-[#EE6C8A] font-medium text-lg">02</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-[22px] font-normal text-[#2A2421] mb-3 group-hover:text-[#D84A75] transition-colors">Un trabajo dulce y a tu propio ritmo</h3>
-                    <p class="text-sm sm:text-[15px] text-[#635650] leading-relaxed font-normal">Preparas desde tu cocina sin prisas. Eliges tus días de producción, atiendes tus pedidos y disfrutas de tu tiempo en familia.</p>
-                </div>
-            </div>
-
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 sm:p-8 shadow-[0_6px_22px_rgba(42,36,33,0.03)] hover:shadow-lg transition-all duration-300 hover:border-[#EE6C8A]/50 flex flex-col justify-between group">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-bold text-[#2A2421] bg-[#FFD000] px-3 py-1 rounded-full uppercase tracking-wider shadow-xs flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-[#2A2421]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 1010 10 3.5 3.5 0 01-5-5 3.5 3.5 0 01-5-5zm-3.5 7h.01M8.5 15h.01M15.5 15h.01M12 12h.01"></path></svg>
-                            Alto Margen de Ganancia
-                        </span>
-                        <span class="font-serif text-[#EE6C8A] font-medium text-lg">03</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-[22px] font-normal text-[#2A2421] mb-3 group-hover:text-[#D84A75] transition-colors">Postres con margen de hasta 70%</h3>
-                    <p class="text-sm sm:text-[15px] text-[#635650] leading-relaxed font-normal">Recetas calculadas para ser altamente rentables, con presentaciones irresistibles que enamoran la vista y se venden solas.</p>
-                </div>
-            </div>
-
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 sm:p-8 shadow-[0_6px_22px_rgba(42,36,33,0.03)] hover:shadow-lg transition-all duration-300 hover:border-[#EE6C8A]/50 flex flex-col justify-between group">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-bold text-[#2A2421] bg-[#FFD000] px-3 py-1 rounded-full uppercase tracking-wider shadow-xs flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-[#2A2421]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 3z"></path></svg>
-                            Demanda Constante
-                        </span>
-                        <span class="font-serif text-[#EE6C8A] font-medium text-lg">04</span>
-                    </div>
-                    <h3 class="font-serif text-xl sm:text-[22px] font-normal text-[#2A2421] mb-3 group-hover:text-[#D84A75] transition-colors">Ventas aseguradas todos los meses</h3>
-                    <p class="text-sm sm:text-[15px] text-[#635650] leading-relaxed font-normal">Cumpleaños, reuniones, meriendas, fechas especiales y antojos semanales. ¡Nunca hay temporada baja para los postres deliciosos!</p>
-                </div>
-            </div>
+      <div class="w-full relative">
+        <!-- Header Block -->
+        <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16 px-4">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-black leading-tight">
+            Aprenderás esto y muchísimo más!
+          </h2>
         </div>
+
+        <!-- Infinite Marquee Slider -->
+        <div class="relative w-full overflow-hidden py-4">
+
+          <!-- Scrolling track containing 6 categories duplicated for seamless looping -->
+          <div class="animate-marquee-loop gap-4 sm:gap-5 px-4">
+            
+            <!-- Category Item 2 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1-_puHBEgHj9xvP4qQGRomKWM2lOvJHkk" alt="Tortas en porción" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tortas en porción</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 3 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Brownies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Brownies</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 1 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres en shot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Postres en shot</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 4 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1ROngLx-p8x3TzWYc_WbBPBAhMT6ZRH1V" alt="Galletas NY" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Galletas NY</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 5 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tartas Heladas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tartas Heladas</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 6 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1Lxv7qAJsCaF0a-Om9547Sxp4gk5-f_3A" alt="Tres leches" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tres leches</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 7 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1O9zwm0WJo4dHzHjpRDMQl3xYOB-sZDcd" alt="Cheesecake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Cheesecake</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 8 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1SmQFF5UkqUCzJ5ILFGk_7av9nMDqmU1N" alt="Tortas en lata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tortas en lata</h3>
+              </div>
+            </div>
+
+            <!-- Category Item 9 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en vaso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Postres en vaso</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 2 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1-_puHBEgHj9xvP4qQGRomKWM2lOvJHkk" alt="Tortas en porción" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tortas en porción</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 3 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1iYbmDf1zg0xMuutuSdYHdE8gymJRVytX" alt="Brownies" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Brownies</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 1 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1fMEbl_tbzr4mneyNKMMKi2uQFWWPrbCl" alt="Postres en shot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Postres en shot</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 4 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1ROngLx-p8x3TzWYc_WbBPBAhMT6ZRH1V" alt="Galletas NY" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Galletas NY</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 5 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1ZYOnNjNKJcNfNCpEKDA5ulT71M-WV8pR" alt="Tartas Heladas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tartas Heladas</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 6 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1Lxv7qAJsCaF0a-Om9547Sxp4gk5-f_3A" alt="Tres leches" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tres leches</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 7 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1O9zwm0WJo4dHzHjpRDMQl3xYOB-sZDcd" alt="Cheesecake" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Cheesecake</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 8 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1SmQFF5UkqUCzJ5ILFGk_7av9nMDqmU1N" alt="Tortas en lata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Tortas en lata</h3>
+              </div>
+            </div>
+
+            <!-- DUPLICATED Category Item 9 -->
+            <div class="w-[190px] sm:w-[225px] md:w-[250px] flex-shrink-0 group bg-white rounded-2xl overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md border border-pink-100/70 cursor-pointer flex flex-col">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-neutral-100">
+                <img src="https://lh3.googleusercontent.com/d/1lODnst40gXtpEM2e4hSwaMTOkGxn2t2_" alt="Postres en vaso" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerpolicy="no-referrer" />
+              </div>
+              <div class="bg-white px-3 py-3 sm:py-4 text-center flex items-center justify-center">
+                <h3 class="text-sm sm:text-base font-sans font-bold text-neutral-900 leading-tight select-none truncate">Postres en vaso</h3>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 5. SECCIÓN: ESTO ES PARA TI SI... -->
-    <section class="py-16 px-4 sm:px-6 bg-[#FAF6F0] border-t border-[#EFE8E1]">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-8">
-                Esto es <span class="font-serif italic text-[#D84A75]">perfecto para ti</span> si...
-            </h2>
 
-            <div class="bg-white border border-[#EFE8E1] rounded-[24px] p-7 sm:p-10 shadow-[0_10px_30px_rgba(42,36,33,0.04)] text-left space-y-5">
-                <h3 class="font-sans font-bold text-lg sm:text-xl text-[#D84A75] leading-snug border-l-4 border-[#EE6C8A] pl-4">
-                    Quieres generar entre $400 y $1,800 USD adicionales al mes vendiendo postres en tus tiempos libres
-                </h3>
-                <p class="text-sm sm:text-base text-[#635650] leading-relaxed">
-                    No quieres salir de tu casa a cumplir horarios agotadores, no quieres endeudarte con un local físico y buscas un método seguro con recetas comprobadas que nunca fallan.
-                </p>
-                <p class="text-sm sm:text-base text-[#635650] leading-relaxed pt-2 border-t border-[#EFE8E1]">
-                    Quieres un ingreso tranquilo, digno y real — hecho con tus propias manos, desde tu cocina y con clientes felices que te recomienden una y otra vez.
-                </p>
-            </div>
+
+
+
+    <!-- OFFER / PRICING SECTION -->
+    <section id="pricing-section" class="bg-gradient-to-b from-white to-rose-50/30 py-20 md:py-28 relative">
+      <div class="absolute top-0 right-1/4 w-96 h-96 bg-pink-100/30 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <!-- Header Block -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-black leading-tight">
+            Comienza tu negocio hoy mismo
+          </h2>
         </div>
-    </section>
 
-    <!-- 6. SECCIÓN: PASO A PASO -->
-    <section class="py-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] leading-tight mb-12">
-            Desde tu cocina hasta <span class="font-serif italic text-[#D84A75]">realizar tus primeras ventas</span>, paso a paso
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left relative">
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 shadow-[0_6px_24px_rgba(42,36,33,0.03)] flex flex-col justify-between relative hover:border-[#EE6C8A]/60 transition-all duration-300">
-                <div>
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-2xl bg-[#EE6C8A] text-white font-serif font-bold text-xl flex items-center justify-center shadow-xs">1</div>
-                        <div class="w-10 h-10 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] text-[#D84A75] flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20m0 0l-4-4m4 4l4-4M3 2v6a3 3 0 003 3h0a3 3 0 003-3V2M6 11v11M18 2v10a3 3 0 01-3 3h0a3 3 0 01-3-3V2"></path></svg>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-2xl font-normal text-[#2A2421] mb-3">Prepara</h3>
-                    <p class="text-sm sm:text-[14.5px] text-[#635650] leading-relaxed">Domina las +160 recetas probadas con medidas exactas en gramos y tazas, tiempos precisos de horneado y tips de conservación para postres impecables.</p>
-                </div>
-            </div>
-
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 shadow-[0_6px_24px_rgba(42,36,33,0.03)] flex flex-col justify-between relative hover:border-[#EE6C8A]/60 transition-all duration-300">
-                <div>
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-2xl bg-[#EE6C8A] text-white font-serif font-bold text-xl flex items-center justify-center shadow-xs">2</div>
-                        <div class="w-10 h-10 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] text-[#D84A75] flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-8a2 2 0 00-2-2H6a2 2 0 00-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v2M12 8v2M17 8v2M7 4h.01M12 4h.01M17 4h.01"></path></svg>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-2xl font-normal text-[#2A2421] mb-3">Presenta</h3>
-                    <p class="text-sm sm:text-[14.5px] text-[#635650] leading-relaxed">Aprende técnicas profesionales de porcionado, decoración sencilla y empaques económicos en vasitos o domos que hacen que tus postres luzcan de lujo.</p>
-                </div>
-            </div>
-
-            <div class="bg-white border border-[#EFE8E1] rounded-[22px] p-7 shadow-[0_6px_24px_rgba(42,36,33,0.03)] flex flex-col justify-between relative hover:border-[#EE6C8A]/60 transition-all duration-300">
-                <div>
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="w-12 h-12 rounded-2xl bg-[#EE6C8A] text-white font-serif font-bold text-xl flex items-center justify-center shadow-xs">3</div>
-                        <div class="w-10 h-10 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] text-[#D84A75] flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 1010 10 3.5 3.5 0 01-5-5 3.5 3.5 0 01-5-5zm-3.5 7h.01M8.5 15h.01M15.5 15h.01M12 12h.01"></path></svg>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-2xl font-normal text-[#2A2421] mb-3">Vende</h3>
-                    <p class="text-sm sm:text-[14.5px] text-[#635650] leading-relaxed">Usa nuestras plantillas de costeo, guías de precios justos y mensajes listos para WhatsApp para vender con total seguridad y multiplicar tus pedidos.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. SECCIÓN: TESTIMONIOS Y RESEÑAS -->
-    <section class="py-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-3">
-            Resultados felices <span class="font-serif italic text-[#D84A75]">con nuestro recetario</span>
-        </h2>
-        <p class="text-sm sm:text-base text-[#635650] max-w-xl mx-auto leading-relaxed mb-8">
-            Algunas palabras de alumnas y reposteras que ya prepararon sus primeras recetas y lograron sus primeras ventas.
-        </p>
-
-        <!-- Global Rating Score -->
-        <div class="inline-flex items-center gap-2 bg-white border border-[#EFE8E1] rounded-full px-5 py-2 shadow-xs mb-10">
-            <div class="flex text-[#FFD000] text-sm">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-            </div>
-            <span class="text-xs sm:text-sm font-semibold text-[#2A2421]">
-                4.9 / 5.0 en más de 6,137 opiniones y alumnas
+        <!-- Purchase Card Box - Single Column Layout -->
+        <div class="bg-white border-2 border-pink-200 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-pink-100/80 relative overflow-hidden max-w-2xl mx-auto flex flex-col">
+          
+          <!-- Centered Highly Prominent "OFERTA" Badge -->
+          <div class="flex flex-col items-center justify-center mb-4 gap-4 text-center">
+            <span class="bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs sm:text-sm font-extrabold px-6 py-2 rounded-full uppercase tracking-widest shadow-md border border-pink-500">
+              ¡OFERTA ESPECIAL LIMITADA!
             </span>
-        </div>
+          </div>
 
-        <!-- Continuous Smooth Auto-Sliding Screenshot Showcase (No Buttons, Infinite Marquee) -->
-        <div class="mb-14 w-full overflow-hidden relative py-2">
-            <!-- Subtle edge fades for smooth blending -->
-            <div class="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#FAFAF7] to-transparent z-10 pointer-events-none"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#FAFAF7] to-transparent z-10 pointer-events-none"></div>
-
-            <div class="animate-marquee flex gap-5 sm:gap-6 items-center">
-                <!-- Group 1 -->
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/1q1WWW4sugiAHX_pUfgSbzkQe8oiHRAos" alt="Testimonio y resultado 1" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/1qCHNylKm7mZyM5D3qIrzcHl1KOiGcq1p" alt="Testimonio y resultado 2" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/13yAjRXzdu8KfFteSEmNWAomZ4h0qpNVx" alt="Testimonio y resultado 3" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/17ZsQ507wk6q055dpdj_1O4DX7aFxV8ZQ" alt="Testimonio y resultado 4" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/16S8KvwFQ2MFOANVuEl8WEg0RwlH15IG0" alt="Testimonio y resultado 5" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-
-                <!-- Duplicated for continuous infinite seamless loop -->
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/1q1WWW4sugiAHX_pUfgSbzkQe8oiHRAos" alt="Testimonio y resultado 1" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/1qCHNylKm7mZyM5D3qIrzcHl1KOiGcq1p" alt="Testimonio y resultado 2" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/13yAjRXzdu8KfFteSEmNWAomZ4h0qpNVx" alt="Testimonio y resultado 3" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/17ZsQ507wk6q055dpdj_1O4DX7aFxV8ZQ" alt="Testimonio y resultado 4" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div class="w-[240px] sm:w-[280px] shrink-0 flex items-center justify-center group">
-                    <img src="https://lh3.googleusercontent.com/d/16S8KvwFQ2MFOANVuEl8WEg0RwlH15IG0" alt="Testimonio y resultado 5" referrerpolicy="no-referrer" class="w-full h-auto max-h-[420px] object-contain rounded-2xl drop-shadow-[0_8px_20px_rgba(42,36,33,0.08)] transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-            </div>
-        </div>
-
-        <!-- 3 Detailed Student Reviews -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_18px_rgba(42,36,33,0.03)] flex flex-col justify-between">
-                <div>
-                    <div class="flex text-[#FFD000] text-xs mb-3">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                    </div>
-                    <h4 class="font-sans font-bold text-sm sm:text-base text-[#2A2421] mb-2 leading-snug">
-                        "¡Recuperé la inversión en mi primer fin de semana de ventas!"
-                    </h4>
-                    <p class="text-xs sm:text-sm text-[#635650] leading-relaxed mb-6 font-normal">
-                        Estaba dudosa porque nunca había vendido postres, pero las explicaciones y medidas exactas son impecables. Preparé los vasitos de tres leches y cheesecake de maracuyá, ¡y vendí 35 porciones el sábado a mis vecinas! Ya tengo pedidos para el próximo viernes.
-                    </p>
-                </div>
-                <div class="border-t border-[#EFE8E1] pt-4 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] text-[#D84A75] font-bold text-xs flex items-center justify-center shrink-0">
-                        ER
-                    </div>
-                    <div>
-                        <h5 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] leading-tight">Elena Reyes</h5>
-                        <span class="text-[11px] text-[#8C7B75]">Ciudad de México, MX</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_18px_rgba(42,36,33,0.03)] flex flex-col justify-between">
-                <div>
-                    <div class="flex text-[#FFD000] text-xs mb-3">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                    </div>
-                    <h4 class="font-sans font-bold text-sm sm:text-base text-[#2A2421] mb-2 leading-snug">
-                        "Dejé de botar ingredientes con recetas que no servían"
-                    </h4>
-                    <p class="text-xs sm:text-sm text-[#635650] leading-relaxed mb-6 font-normal">
-                        La calidad y precisión de las recetas es superior a todo lo que se encuentra en internet gratis. No pierdes dinero en mantequilla o harina con postres que se bajan. Mis presentaciones ahora lucen de pastelería fina y mis clientas notaron la diferencia de inmediato.
-                    </p>
-                </div>
-                <div class="border-t border-[#EFE8E1] pt-4 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] text-[#D84A75] font-bold text-xs flex items-center justify-center shrink-0">
-                        CV
-                    </div>
-                    <div>
-                        <h5 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] leading-tight">Carmen Valenzuela</h5>
-                        <span class="text-[11px] text-[#8C7B75]">Bogotá, CO</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white border border-[#EFE8E1] rounded-2xl p-6 shadow-[0_4px_18px_rgba(42,36,33,0.03)] flex flex-col justify-between">
-                <div>
-                    <div class="flex text-[#FFD000] text-xs mb-3">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                    </div>
-                    <h4 class="font-sans font-bold text-sm sm:text-base text-[#2A2421] mb-2 leading-snug">
-                        "La guía de costos me enseñó a cobrar lo que realmente vale mi trabajo"
-                    </h4>
-                    <p class="text-xs sm:text-sm text-[#635650] leading-relaxed mb-6 font-normal">
-                        Antes regalaba mi esfuerzo porque no sabía calcular gas, insumos y tiempo de horneado. Las plantillas de costos incluidas me dieron la confianza para fijar precios justos y ganar hasta un 65% limpio por cada entrega. ¡Recomendado al 100%!
-                    </p>
-                </div>
-                <div class="border-t border-[#EFE8E1] pt-4 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] text-[#D84A75] font-bold text-xs flex items-center justify-center shrink-0">
-                        BM
-                    </div>
-                    <div>
-                        <h5 class="font-sans font-bold text-xs sm:text-sm text-[#2A2421] leading-tight">Beatriz Mendoza</h5>
-                        <span class="text-[11px] text-[#8C7B75]">Madrid, ES</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NUEVA SECCIÓN: ELIGE TU VERSIÓN DEL RECETARIO -->
-    <section id="oferta" class="py-20 px-4 sm:px-6 bg-[#FAF6F0] border-t border-[#EFE8E1] scroll-mt-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <!-- Top Urgency Pill -->
-            <div class="inline-flex items-center gap-2 bg-[#FFD000] text-[#2A2421] px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-6 shadow-sm">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>OFERTA VÁLIDA HASTA: <span class="version-timer font-mono font-bold">23:59:59</span></span>
-            </div>
-
-            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] font-bold mb-3">
-                Elige tu versión del recetario
-            </h2>
-            <p class="text-sm sm:text-base text-[#635650] max-w-xl mx-auto leading-relaxed mb-12 font-normal">
-                Ambas opciones te brindan acceso digital inmediato. La versión completa incluye todas las recetas y bonos estratégicos.
+          <!-- Heading -->
+          <div class="text-center mb-6">
+            <h3 class="text-2xl sm:text-3xl font-sans font-black text-neutral-800 leading-tight">
+              MegaPack Postres para Emprender + 6 Bonos
+            </h3>
+            <p class="text-sm text-pink-600 font-bold mt-2">
+              🧁 Acceso inmediato y de por vida para emprender
             </p>
+          </div>
 
-            <!-- Pricing Comparison Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch text-left">
-                
-                <!-- 1. RECETARIO BÁSICO -->
-                <div class="bg-white border border-[#EFE8E1] rounded-[28px] p-6 sm:p-8 shadow-[0_8px_30px_rgba(42,36,33,0.04)] flex flex-col justify-between hover:shadow-lg transition-all duration-300">
-                    <div>
-                        <h3 class="font-sans font-bold text-xs sm:text-sm text-[#8C7B75] tracking-widest uppercase text-center mb-5">
-                            RECETARIO BÁSICO
-                        </h3>
-
-                        <!-- Mockup -->
-                        <div class="w-full max-w-[170px] sm:max-w-[200px] mx-auto mb-6">
-                            <img
-                                src="https://lh3.googleusercontent.com/d/1_o2Yu6Uni5MWEzVKS8IxbUTuJhNbdrZl"
-                                alt="Recetario Básico de Postres"
-                                referrerpolicy="no-referrer"
-                                class="w-full h-auto max-h-[170px] sm:max-h-[190px] object-contain drop-shadow-md mx-auto"
-                                onerror="this.src='https://docs.google.com/uc?export=view&id=1_o2Yu6Uni5MWEzVKS8IxbUTuJhNbdrZl'"
-                            />
-                        </div>
-
-                        <!-- Price -->
-                        <div class="text-center mb-6">
-                            <p class="text-xs sm:text-sm text-[#8C7B75] line-through mb-1">
-                                De $12.00 USD
-                            </p>
-                            <div class="flex items-baseline justify-center font-serif text-[#2A2421] leading-none mb-1">
-                                <span class="text-2xl sm:text-3xl font-bold mr-0.5">$</span>
-                                <span class="text-4xl sm:text-5xl font-extrabold tracking-tight">7.90</span>
-                                <span class="text-xs sm:text-sm font-bold text-[#635650] ml-1.5 font-sans">USD</span>
-                            </div>
-                            <p class="text-xs text-[#8C7B75]">
-                                Pago único
-                            </p>
-                        </div>
-
-                        <!-- CTA Button -->
-                        <a
-                            href="https://pay.hotmart.com/Y106546858K?off=6c5r99t7&checkoutMode=10"
-                            target="_self"
-                            class="w-full py-3.5 sm:py-4 px-5 rounded-full bg-[#7A6E68] hover:bg-[#685D57] text-white font-bold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-sm flex items-center justify-center gap-2 mb-6 transform hover:scale-[1.02] active:scale-[0.98]"
-                        >
-                            <span>Quiero el recetario básico</span>
-                        </a>
-
-                        <!-- Features List -->
-                        <div class="space-y-3 pt-2 mb-6">
-                            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#2A2421]">
-                                <div class="w-5 h-5 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] flex items-center justify-center shrink-0 mt-0.5 text-[#7A6E68]">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                                </div>
-                                <span class="leading-snug">+80 recetas de postres fáciles y rentables</span>
-                            </div>
-                            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#2A2421]">
-                                <div class="w-5 h-5 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] flex items-center justify-center shrink-0 mt-0.5 text-[#7A6E68]">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                                </div>
-                                <span class="leading-snug">Organizadas por tipo de postre</span>
-                            </div>
-                            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-[#2A2421]">
-                                <div class="w-5 h-5 rounded-full bg-[#FAF6F0] border border-[#EFE8E1] flex items-center justify-center shrink-0 mt-0.5 text-[#7A6E68]">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                                </div>
-                                <span class="leading-snug">Acceso inmediato en PDF</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Callout Banner -->
-                    <div class="mt-auto pt-4">
-                        <div class="bg-[#FDF2F4] border border-[#F5C2CD] rounded-2xl p-3.5 text-center">
-                            <p class="text-xs sm:text-[13px] font-semibold text-[#D84A75] leading-snug">
-                                El 92% elige el recetario completo — +160 recetas y +5 bonos exclusivos
-                            </p>
-                            <svg class="w-4 h-4 text-[#D84A75] mx-auto mt-1 opacity-70 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. RECETARIO COMPLETO (DESTACADO / MÁS VENDIDO) -->
-                <div class="relative bg-gradient-to-b from-[#EE6C8A] to-[#D84A75] rounded-[28px] p-6 sm:p-8 text-white shadow-[0_18px_45px_rgba(216,74,117,0.3)] flex flex-col justify-between border-2 border-[#FFA366]/40 transform md:-translate-y-2">
-                    <!-- Floating Top Badge -->
-                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FFD000] text-[#2A2421] text-xs font-black uppercase tracking-wider px-4 py-1 rounded-full shadow-md z-10 whitespace-nowrap">
-                        MÁS VENDIDO
-                    </div>
-
-                    <div>
-                        <h3 class="font-sans font-bold text-xs sm:text-sm text-white/90 tracking-widest uppercase text-center mb-2">
-                            RECETARIO COMPLETO
-                        </h3>
-
-                        <div class="text-center mb-4">
-                            <span class="bg-[#FFD000] text-[#2A2421] font-black text-[11px] sm:text-xs uppercase tracking-wider px-3.5 py-1 rounded-full inline-block shadow-sm">
-                                +160 RECETAS INCLUIDAS
-                            </span>
-                        </div>
-
-                        <!-- Mockup Bundle -->
-                        <div class="w-full max-w-[200px] sm:max-w-[230px] mx-auto mb-4">
-                            <img
-                                src="https://lh3.googleusercontent.com/d/1mSvsbeM2inTlTpHuV8j--eZJrbdzvoMW"
-                                alt="Recetario Maestro Completo + Bonos"
-                                referrerpolicy="no-referrer"
-                                class="w-full h-auto max-h-[170px] sm:max-h-[190px] object-contain drop-shadow-lg mx-auto transition-transform duration-300 hover:scale-105"
-                                onerror="this.src='https://docs.google.com/uc?export=view&id=1mSvsbeM2inTlTpHuV8j--eZJrbdzvoMW'"
-                            />
-                        </div>
-
-                        <p class="text-xs sm:text-sm font-medium text-white/95 text-center mb-4 leading-snug">
-                            El paquete completo para triunfar en la repostería
-                        </p>
-
-                        <!-- Price -->
-                        <div class="text-center mb-4">
-                            <p class="text-xs text-white/70 line-through mb-1">
-                                De $24.00 USD
-                            </p>
-                            <div class="flex items-baseline justify-center font-serif text-[#FFD000] leading-none mb-1">
-                                <span class="text-2xl sm:text-3xl font-bold mr-0.5">$</span>
-                                <span class="text-4xl sm:text-5xl font-black tracking-tight">9.90</span>
-                                <span class="text-xs sm:text-sm font-bold text-white/90 ml-1.5 font-sans">USD</span>
-                            </div>
-                            <p class="text-xs text-white font-medium">
-                                Pago único • Acceso de por vida
-                            </p>
-                            <p class="text-[11px] text-white/80 mt-0.5">
-                                Acceso inmediato en PDF
-                            </p>
-                            <p class="text-xs font-black text-[#FFD000] tracking-wider uppercase mt-1">
-                                Ahorras $14.10 USD
-                            </p>
-                        </div>
-
-                        <!-- CTA Button -->
-                        <a
-                            href="https://pay.hotmart.com/Y106546858K?off=nrm40zc2&checkoutMode=10"
-                            target="_self"
-                            class="w-full py-4 px-6 rounded-full bg-[#FF5900] hover:bg-[#E04E00] text-white font-bold text-sm tracking-wider uppercase shadow-[0_10px_26px_rgba(255,89,0,0.45)] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 border-2 border-[#FFA366]/40 mb-6"
-                        >
-                            <span>Quiero el recetario completo</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-white shrink-0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-
-                        <!-- Main Features -->
-                        <div class="space-y-2.5 pt-1 mb-5">
-                            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-white">
-                                <div class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 mt-0.5 text-[#FFD000]">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                                </div>
-                                <span class="leading-snug">+160 recetas de postres listos para vender</span>
-                            </div>
-                            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-white">
-                                <div class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 mt-0.5 text-[#FFD000]">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                                </div>
-                                <span class="leading-snug">Guías paso a paso de preparación y empaque</span>
-                            </div>
-                            <div class="flex items-start gap-2.5 text-xs sm:text-sm text-white">
-                                <div class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 mt-0.5 text-[#FFD000]">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                                </div>
-                                <span class="leading-snug">Acceso inmediato en PDF descargable</span>
-                            </div>
-                        </div>
-
-                        <!-- 5 Exclusive Bonuses with Gift Icon -->
-                        <div class="pt-2 border-t border-white/20 space-y-2">
-                            <div class="flex items-center justify-between text-xs sm:text-[13px] text-white/95 py-1">
-                                <div class="flex items-center gap-2 text-left">
-                                    <svg class="w-3.5 h-3.5 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5A4.5 4.5 0 0112 7.5a4.5 4.5 0 014.5-4.5 2.5 2.5 0 010 5"/></svg>
-                                    <span class="leading-tight font-medium">Calculadora & Guía de Costos y Precios</span>
-                                </div>
-                                <span class="line-through text-white/60 shrink-0 ml-2 font-mono text-[11px] sm:text-xs">$5.00 USD</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs sm:text-[13px] text-white/95 py-1">
-                                <div class="flex items-center gap-2 text-left">
-                                    <svg class="w-3.5 h-3.5 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5A4.5 4.5 0 0112 7.5a4.5 4.5 0 014.5-4.5 2.5 2.5 0 010 5"/></svg>
-                                    <span class="leading-tight font-medium">Guión de Ventas por WhatsApp y Redes</span>
-                                </div>
-                                <span class="line-through text-white/60 shrink-0 ml-2 font-mono text-[11px] sm:text-xs">$4.00 USD</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs sm:text-[13px] text-white/95 py-1">
-                                <div class="flex items-center gap-2 text-left">
-                                    <svg class="w-3.5 h-3.5 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5A4.5 4.5 0 0112 7.5a4.5 4.5 0 014.5-4.5 2.5 2.5 0 010 5"/></svg>
-                                    <span class="leading-tight font-medium">Guía de Empaques Irresistibles</span>
-                                </div>
-                                <span class="line-through text-white/60 shrink-0 ml-2 font-mono text-[11px] sm:text-xs">$3.00 USD</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs sm:text-[13px] text-white/95 py-1">
-                                <div class="flex items-center gap-2 text-left">
-                                    <svg class="w-3.5 h-3.5 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5A4.5 4.5 0 0112 7.5a4.5 4.5 0 014.5-4.5 2.5 2.5 0 010 5"/></svg>
-                                    <span class="leading-tight font-medium">Manual de Sustitución de Ingredientes</span>
-                                </div>
-                                <span class="line-through text-white/60 shrink-0 ml-2 font-mono text-[11px] sm:text-xs">$3.00 USD</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs sm:text-[13px] text-white/95 py-1">
-                                <div class="flex items-center gap-2 text-left">
-                                    <svg class="w-3.5 h-3.5 text-[#FFD000] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5A4.5 4.5 0 0112 7.5a4.5 4.5 0 014.5-4.5 2.5 2.5 0 010 5"/></svg>
-                                    <span class="leading-tight font-medium">Lista de Proveedores por País</span>
-                                </div>
-                                <span class="line-through text-white/60 shrink-0 ml-2 font-mono text-[11px] sm:text-xs">$3.00 USD</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+          <!-- Prominent Image inside the card -->
+          <div class="w-full flex justify-center mb-8">
+            <div class="relative bg-neutral-50 p-2 rounded-2xl border border-pink-100 shadow-sm max-w-md w-full">
+              <img
+                src="https://lh3.googleusercontent.com/d/1KcJympI9Ur5jiM79Jo8E5cjglF2kElHL"
+                alt="MegaPack Postres para Emprender"
+                class="w-full h-auto rounded-xl object-contain mx-auto"
+                referrerpolicy="no-referrer"
+              />
             </div>
-        </div>
-    </section>
+          </div>
 
-    <!-- 10. SECCIÓN: GARANTÍA DE 7 DÍAS -->
-    <section class="py-16 px-4 sm:px-6 max-w-3xl mx-auto text-center">
-        <div class="w-14 h-14 mx-auto rounded-full bg-[#FAF6F0] border border-[#EFE8E1] flex items-center justify-center mb-5 text-[#D84A75] shadow-xs text-2xl">
-            🛡️
-        </div>
-        <h2 class="font-serif text-2xl sm:text-3xl text-[#2A2421] mb-4">
-          Garantía incondicional de 7 días
-        </h2>
-        <p class="text-sm sm:text-base text-[#635650] leading-relaxed font-normal max-w-xl mx-auto">
-            Prueba el recetario, prepara los primeros postres y aprovecha los bonos de regalo. Si sientes que esto no es para ti o simplemente no cumple tus expectativas, te devolvemos el 100% de tu dinero.
-        </p>
-    </section>
-
-    <!-- 11. SECCIÓN: PREGUNTAS FRECUENTES (FAQ ACORDEÓN) -->
-    <section class="py-20 px-4 sm:px-6 bg-[#FAF6F0] border-t border-[#EFE8E1]">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] mb-8">
-                ¿Tienes dudas? <span class="font-serif italic text-[#D84A75]">Aquí te las resuelvo todas</span>
-            </h2>
-
-            <div class="space-y-4 text-left">
-                <!-- FAQ 1 -->
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-xs transition-all duration-300">
-                    <button onclick="toggleFaq(0)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-sans font-bold text-sm sm:text-base text-[#2A2421] hover:text-[#D84A75] transition-colors cursor-pointer">
-                        <span>¿De verdad se puede ganar dinero vendiendo postres desde casa?</span>
-                        <span id="faq-toggle-0" class="text-lg font-serif text-[#D84A75] shrink-0">×</span>
-                    </button>
-                    <div id="faq-answer-0" class="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#635650] leading-relaxed border-t border-[#EFE8E1] block">
-                        Sí, y somos muy realistas. La mayoría de las alumnas reportan ingresos de entre $400 y $1,500 USD al mes una vez que preparan sus primeras muestras y empiezan a ofrecerlas a vecinos, compañeros y por WhatsApp. Es un negocio noble con márgenes de ganancia de hasta el 70%.
-                    </div>
+          <!-- Inclusions checklist -->
+          <div class="max-w-md mx-auto w-full mb-8">
+            <ul class="space-y-3.5 text-sm sm:text-base text-neutral-600 font-semibold">
+              <li class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-0.5 rounded-full mt-0.5 flex-shrink-0">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3px]"></i>
                 </div>
-
-                <!-- FAQ 2 -->
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-xs transition-all duration-300">
-                    <button onclick="toggleFaq(1)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-sans font-bold text-sm sm:text-base text-[#2A2421] hover:text-[#D84A75] transition-colors cursor-pointer">
-                        <span>¿Y si no tengo experiencia en repostería y empiezo desde cero?</span>
-                        <span id="faq-toggle-1" class="text-lg font-serif text-[#D84A75]/60 shrink-0">+</span>
-                    </button>
-                    <div id="faq-answer-1" class="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#635650] leading-relaxed border-t border-[#EFE8E1] hidden">
-                        ¡Tranquila, estás en el lugar perfecto! Las recetas están diseñadas paso a paso con medidas exactas en gramos y tazas, técnicas de mezclado y tiempos de horneado detallados para que te queden perfectas desde el primer intento.
-                    </div>
+                <span>Todos mis recetarios fáciles para emprender y listos para vender desde tu hogar</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-0.5 rounded-full mt-0.5 flex-shrink-0">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3px]"></i>
                 </div>
-
-                <!-- FAQ 3 -->
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-xs transition-all duration-300">
-                    <button onclick="toggleFaq(2)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-sans font-bold text-sm sm:text-base text-[#2A2421] hover:text-[#D84A75] transition-colors cursor-pointer">
-                        <span>¿Cuánto tiempo le tengo que dedicar a la semana?</span>
-                        <span id="faq-toggle-2" class="text-lg font-serif text-[#D84A75]/60 shrink-0">+</span>
-                    </button>
-                    <div id="faq-answer-2" class="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#635650] leading-relaxed border-t border-[#EFE8E1] hidden">
-                        Con solo 4 a 6 horas a la semana verás un gran avance. Puedes hornear o ensamblar en tus ratos libres: los fines de semana, en las tardes o bajo pedido anticipado. Tú eres dueña de tu tiempo y decides cuánto producir.
-                    </div>
+                <span>6 Bonos exclusivos GRATIS</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-0.5 rounded-full mt-0.5 flex-shrink-0">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3px]"></i>
                 </div>
-
-                <!-- FAQ 4 -->
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-xs transition-all duration-300">
-                    <button onclick="toggleFaq(3)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-sans font-bold text-sm sm:text-base text-[#2A2421] hover:text-[#D84A75] transition-colors cursor-pointer">
-                        <span>¿Necesito hornos industriales o moldes costosos?</span>
-                        <span id="faq-toggle-3" class="text-lg font-serif text-[#D84A75]/60 shrink-0">+</span>
-                    </button>
-                    <div id="faq-answer-3" class="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#635650] leading-relaxed border-t border-[#EFE8E1] hidden">
-                        Para nada. El 100% de las recetas se pueden preparar con tu horno convencional de casa o incluso con las decenas de opciones sin horno que incluye la guía (postres fríos, vasitos, mousses y gelatinas gourmet).
-                    </div>
+                <span>Excel de costos y presupuestos automático</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-0.5 rounded-full mt-0.5 flex-shrink-0">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3px]"></i>
                 </div>
-
-                <!-- FAQ 5 -->
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-xs transition-all duration-300">
-                    <button onclick="toggleFaq(4)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-sans font-bold text-sm sm:text-base text-[#2A2421] hover:text-[#D84A75] transition-colors cursor-pointer">
-                        <span>¿Por cuánto tiempo voy a tener acceso al recetario y a los bonos?</span>
-                        <span id="faq-toggle-4" class="text-lg font-serif text-[#D84A75]/60 shrink-0">+</span>
-                    </button>
-                    <div id="faq-answer-4" class="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#635650] leading-relaxed border-t border-[#EFE8E1] hidden">
-                        De por vida. Haces un solo pago hoy y el recetario digital completo, los 6 bonos de regalo y cualquier actualización futura son tuyos para siempre. Sin mensualidades ni cobros adicionales.
-                    </div>
+                <span>Vende por redes sociales rápidamente</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-0.5 rounded-full mt-0.5 flex-shrink-0">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3px]"></i>
                 </div>
-
-                <!-- FAQ 6 -->
-                <div class="bg-white border border-[#EFE8E1] rounded-2xl overflow-hidden shadow-xs transition-all duration-300">
-                    <button onclick="toggleFaq(5)" class="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-sans font-bold text-sm sm:text-base text-[#2A2421] hover:text-[#D84A75] transition-colors cursor-pointer">
-                        <span>¿Qué pasa si al final no me gusta o no es para mí?</span>
-                        <span id="faq-toggle-5" class="text-lg font-serif text-[#D84A75]/60 shrink-0">+</span>
-                    </button>
-                    <div id="faq-answer-5" class="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#635650] leading-relaxed border-t border-[#EFE8E1] hidden">
-                        Tienes una garantía total de 7 días. Si revisas el recetario y sientes que no cumple tus expectativas, solo mándanos un correo dentro de los primeros 7 días y te devolvemos el 100% de tu dinero de inmediato. Sin preguntas ni complicaciones.
-                    </div>
+                <span>Guía de Proveedores por País</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="bg-emerald-100 text-emerald-600 p-0.5 rounded-full mt-0.5 flex-shrink-0">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3px]"></i>
                 </div>
+                <span>Acceso al Grupo Privado de WhatsApp</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- High-visibility pricing box -->
+          <div class="p-6 bg-gradient-to-br from-pink-50 to-rose-100/40 rounded-2xl border-2 border-dashed border-pink-400 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden mb-6 max-w-md mx-auto w-full">
+            <span class="text-sm sm:text-base md:text-lg text-rose-500/90 font-extrabold tracking-wider uppercase line-through decoration-rose-600 decoration-2">
+              PRECIO NORMAL DE $27 USD
+            </span>
+            <span class="mt-2 text-xs sm:text-sm md:text-base text-white bg-gradient-to-r from-pink-600 to-rose-500 font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-sm">
+              TODO POR SÓLO
+            </span>
+            <div class="flex items-baseline gap-1 mt-3">
+              <span class="text-5xl sm:text-6xl md:text-7xl font-sans font-black text-pink-600 tracking-tight">
+                $14,90 <span class="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-800">USD</span>
+              </span>
             </div>
-        </div>
-    </section>
+          </div>
 
-    <!-- 12. SECCIÓN: LLAMADA A LA ACCIÓN FINAL -->
-    <section class="py-20 px-4 sm:px-6 max-w-4xl mx-auto text-center">
-        <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-[#2A2421] leading-tight mb-8">
-            Hoy estás a un solo clic de <span class="font-serif italic text-[#D84A75] block sm:inline">crear tus primeros postres y</span> empezar tu negocio
-        </h2>
-
-        <div class="max-w-md mx-auto mb-8">
-            <a
-                href="#oferta"
-                onclick="event.preventDefault(); document.getElementById('oferta').scrollIntoView({ behavior: 'smooth' });"
-                class="w-full py-4 sm:py-5 px-6 rounded-full bg-[#FF5900] hover:bg-[#E04E00] text-white font-bold text-sm sm:text-base tracking-[0.1em] uppercase shadow-[0_14px_32px_rgba(255,89,0,0.35)] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 border-2 border-[#E04E00] cursor-pointer"
+          <!-- CTA Button -->
+          <div class="mb-6 max-w-md mx-auto w-full">
+            <button
+              onclick="redirectToAffiliateCheckout()"
+              id="checkout-button"
+              class="w-full bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-700 hover:to-rose-600 text-white font-extrabold py-4 rounded-[20px] shadow-lg shadow-pink-200/80 hover:shadow-xl hover:shadow-pink-300/80 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 text-center text-sm sm:text-base uppercase tracking-wider cursor-pointer"
             >
-                <span>QUIERO MI RECETARIO AHORA</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-white shrink-0"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-        </div>
+              QUIERO ACCEDER AHORA
+            </button>
+          </div>
 
-        <!-- Final Trust Badges -->
-        <div class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-[#8C7B75] text-xs font-medium uppercase tracking-wider">
-            <span>✓ ACCESO INMEDIATO</span>
-            <span>|</span>
-            <span>✓ PAGO SEGURO</span>
-            <span>|</span>
-            <span>✓ GARANTÍA DE 7 DÍAS</span>
+          <!-- Security Badges -->
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-bold uppercase tracking-wider">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Compra 100% Segura</span>
+            </div>
+            <div class="w-full max-w-[280px] mt-1">
+              <img
+                src="https://lh3.googleusercontent.com/d/1s2vMkqEYV653nBBufdwasSvnfGNIxsRc"
+                alt="Compra Segura"
+                class="w-full h-auto object-contain mx-auto"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <!-- Countdown Timer -->
+          <div class="flex flex-col items-center justify-center mt-6 pt-6 border-t border-dashed border-neutral-200 max-w-md mx-auto w-full">
+            <span class="text-[#DE1A53] font-sans font-extrabold tracking-[0.12em] text-center text-[11px] sm:text-xs mb-3">
+              LA OFERTA TERMINA EN:
+            </span>
+            <div class="flex items-center justify-center gap-2.5">
+              <!-- Hours Card -->
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#DE1A53] rounded-xl flex items-center justify-center shadow-[0_4px_8px_rgba(222,26,83,0.25)] border-b-[3px] border-[#b0103c]">
+                  <span id="timer-hours" class="text-xl sm:text-2xl font-sans font-black text-white tracking-tight">02</span>
+                </div>
+                <span class="text-[8px] sm:text-[9px] font-bold text-black uppercase tracking-widest">Horas</span>
+              </div>
+              
+              <!-- Colon Separator -->
+              <span class="text-base sm:text-lg font-black text-[#DE1A53] self-start mt-2">:</span>
+
+              <!-- Minutes Card -->
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#DE1A53] rounded-xl flex items-center justify-center shadow-[0_4px_8px_rgba(222,26,83,0.25)] border-b-[3px] border-[#b0103c]">
+                  <span id="timer-minutes" class="text-xl sm:text-2xl font-sans font-black text-white tracking-tight">59</span>
+                </div>
+                <span class="text-[8px] sm:text-[9px] font-bold text-black uppercase tracking-widest">Min</span>
+              </div>
+              
+              <!-- Colon Separator -->
+              <span class="text-base sm:text-lg font-black text-[#DE1A53] self-start mt-2">:</span>
+
+              <!-- Seconds Card -->
+              <div class="flex flex-col items-center gap-1">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#DE1A53] rounded-xl flex items-center justify-center shadow-[0_4px_8px_rgba(222,26,83,0.25)] border-b-[3px] border-[#b0103c]">
+                  <span id="timer-seconds" class="text-xl sm:text-2xl font-sans font-black text-white tracking-tight">59</span>
+                </div>
+                <span class="text-[8px] sm:text-[9px] font-bold text-black uppercase tracking-widest">Seg</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- 13. FOOTER -->
-    <footer class="py-8 px-4 border-t border-[#EFE8E1] text-center text-xs text-[#8C7B75] bg-white">
-        <p>
-            © 2026 +160 Recetas para Vender — Todos los derechos reservados
+    <!-- BONUSES SECTION -->
+    <section class="bg-[#FDF8F2] text-neutral-900 py-16 md:py-24 relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+        <!-- Header Block -->
+        <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-black leading-tight">
+            Si te inscribes hoy te llevas estos 6 bonos de regalo 🎁
+          </h2>
+        </div>
+
+        <!-- Bonuses Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7">
+          
+          <!-- Item 1 -->
+          <div class="flex flex-col">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#EAE0D2]">
+              <img src="https://lh3.googleusercontent.com/d/1x86vj8LVyP_vw7K7zDhK4Pi8nOfz7Nh8" alt="Plantilla de costos" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="pt-3 sm:pt-4 flex flex-col flex-1 text-center">
+              <h4 class="text-sm sm:text-base md:text-lg font-sans font-bold text-black leading-snug">Plantilla de costos</h4>
+              <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">Deja de adivinar precios y perder dinero. Calcula tu costo exacto y asegura una ganancia real en cada venta en segundos.</p>
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                <span class="text-black font-bold">Valor: <span class="line-through">$25 USD</span></span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-rose-500 font-extrabold uppercase">HOY GRATIS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex flex-col">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#EAE0D2]">
+              <img src="https://lh3.googleusercontent.com/d/1XZi1puVVO5Z51HW4LFy4gnvrWQ_iW6dP" alt="Grupo Privado de WhatsApp" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="pt-3 sm:pt-4 flex flex-col flex-1 text-center">
+              <h4 class="text-sm sm:text-base md:text-lg font-sans font-bold text-black leading-snug">Grupo Privado de WhatsApp</h4>
+              <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">Nunca emprenderás sola. Resuelve dudas al instante, recibe apoyo diario y rodéate de mujeres que ya están vendiendo.</p>
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                <span class="text-black font-bold">Valor: <span class="line-through">$19 USD</span></span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-rose-500 font-extrabold uppercase">HOY GRATIS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex flex-col">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#EAE0D2]">
+              <img src="https://lh3.googleusercontent.com/d/1XW9nek89uG2FWmq7y4lhKRPEAvklHenJ" alt="Vende por Redes Sociales" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="pt-3 sm:pt-4 flex flex-col flex-1 text-center">
+              <h4 class="text-sm sm:text-base md:text-lg font-sans font-bold text-black leading-snug">Vende por Redes Sociales</h4>
+              <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">Atrae clientes cada día por Instagram, Facebook y WhatsApp sin invertir un solo dólar en publicidad paga.</p>
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                <span class="text-black font-bold">Valor: <span class="line-through">$17 USD</span></span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-rose-500 font-extrabold uppercase">HOY GRATIS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="flex flex-col">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#EAE0D2]">
+              <img src="https://lh3.googleusercontent.com/d/1B10WV2OKG7z1QahMmF_3OtuFp5B3Q5r7" alt="Lista de Proveedores" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="pt-3 sm:pt-4 flex flex-col flex-1 text-center">
+              <h4 class="text-sm sm:text-base md:text-lg font-sans font-bold text-black leading-snug">Lista de Proveedores por País</h4>
+              <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">Ahorra desde el primer día con contactos directos de insumos y empaques al mejor precio mayorista.</p>
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                <span class="text-black font-bold">Valor: <span class="line-through">$12 USD</span></span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-rose-500 font-extrabold uppercase">HOY GRATIS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="flex flex-col">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#EAE0D2]">
+              <img src="https://lh3.googleusercontent.com/d/1AvsN0Sk5qfXmsiAfHH5tGWzDgPU1zIJL" alt="Masterclass" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="pt-3 sm:pt-4 flex flex-col flex-1 text-center">
+              <h4 class="text-sm sm:text-base md:text-lg font-sans font-bold text-black leading-snug">Masterclass de Emprendimiento</h4>
+              <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">Domina el empaque, la conservación y el arranque de ventas para convertir tus primeros pedidos en ingresos constantes.</p>
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                <span class="text-black font-bold">Valor: <span class="line-through">$15 USD</span></span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-rose-500 font-extrabold uppercase">HOY GRATIS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="flex flex-col">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#EAE0D2]">
+              <img src="https://lh3.googleusercontent.com/d/175-ZCI7kmavqiI6DXxYCeECvyYNGPvDG" alt="Decoraciones" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="pt-3 sm:pt-4 flex flex-col flex-1 text-center">
+              <h4 class="text-sm sm:text-base md:text-lg font-sans font-bold text-black leading-snug">Decoraciones que Venden</h4>
+              <p class="text-xs sm:text-sm text-neutral-700 mt-1.5 leading-relaxed">Haz que tus postres se vendan solos con acabados irresistibles que elevan su valor y te permiten cobrar más.</p>
+              <div class="mt-auto pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 sm:gap-3 text-xs sm:text-sm">
+                <span class="text-black font-bold">Valor: <span class="line-through">$15 USD</span></span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-rose-500 font-extrabold uppercase">HOY GRATIS</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Call to Action -->
+        <div class="mt-14 text-center">
+          <button onclick="redirectToCheckout()" class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-700 hover:to-rose-600 text-white font-bold py-4 px-10 rounded-[20px] shadow-lg shadow-pink-200/70 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 uppercase tracking-wider text-xs sm:text-sm cursor-pointer">
+            <span>QUIERO TODO CON LOS BONOS</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="bg-rose-50/40 py-20 md:py-24 relative overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 relative">
+        <!-- Header Block -->
+        <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-black leading-tight">
+            Lo que dicen nuestras alumnas
+          </h2>
+        </div>
+
+        <!-- WhatsApp Screenshot Carousel Slider -->
+        <div id="testimonial-slider-wrapper" class="max-w-[480px] mx-auto mb-14 md:mb-16">
+          <div class="relative flex items-center justify-center px-2 sm:px-14">
+            <!-- Previous Button -->
+            <button
+              type="button"
+              onclick="prevTestimonialSlide()"
+              aria-label="Testimonio anterior"
+              class="absolute left-0 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white shadow-md hover:shadow-lg border border-pink-100/80 flex items-center justify-center text-[#DE1A53] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            >
+              <i data-lucide="chevron-left" class="w-5 h-5 stroke-[2.5]"></i>
+            </button>
+
+            <!-- Centered Rounded Card Viewport -->
+            <div
+              id="testimonial-slider-viewport"
+              class="w-full max-w-[300px] sm:max-w-[340px] bg-white rounded-3xl p-2 shadow-[0_14px_40px_rgba(222,26,83,0.10)] border border-pink-100/80 overflow-hidden select-none"
+            >
+              <div class="overflow-hidden rounded-2xl">
+                <div id="testimonial-slider-track" class="flex transition-transform duration-700 ease-in-out" style="transform: translateX(0%);">
+                  <div class="w-full shrink-0">
+                    <img src="./public/assets/aistudio/testimonio5_51fc8409.png" alt="Testimonio de Gaby y Sofi en el grupo Postres para Emprender" width="853" height="1844" class="w-full h-auto block" draggable="false" />
+                  </div>
+                  <div class="w-full shrink-0">
+                    <img src="./public/assets/aistudio/testimonio4_bf443db7.png" alt="Testimonio de Mari y Rosi en el grupo Postres para Emprender" width="853" height="1844" class="w-full h-auto block" draggable="false" />
+                  </div>
+                  <div class="w-full shrink-0">
+                    <img src="./public/assets/aistudio/testimonio3_36668a93.png" alt="Testimonio de Yina, Caro y Lulu en el grupo Postres para Emprender" width="853" height="1844" class="w-full h-auto block" draggable="false" />
+                  </div>
+                  <div class="w-full shrink-0">
+                    <img src="./public/assets/aistudio/testimonio2_fb4c6718.png" alt="Testimonio de Dani y Naty en el grupo Postres para Emprender" width="853" height="1844" class="w-full h-auto block" draggable="false" />
+                  </div>
+                  <div class="w-full shrink-0">
+                    <img src="./public/assets/aistudio/testimonio1_7275881b.png" alt="Testimonio de Ana Belén en el grupo Postres para Emprender" width="853" height="1844" class="w-full h-auto block" draggable="false" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Next Button -->
+            <button
+              type="button"
+              onclick="nextTestimonialSlide()"
+              aria-label="Siguiente testimonio"
+              class="absolute right-0 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white shadow-md hover:shadow-lg border border-pink-100/80 flex items-center justify-center text-[#DE1A53] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            >
+              <i data-lucide="chevron-right" class="w-5 h-5 stroke-[2.5]"></i>
+            </button>
+          </div>
+
+          <!-- Pagination Dots -->
+          <div class="flex items-center justify-center gap-2 mt-5" role="tablist" aria-label="Indicadores del slider de testimonios">
+            <button type="button" role="tab" aria-selected="true" aria-label="Ver testimonio 1" onclick="goToTestimonialSlide(0)" class="testimonial-dot h-2.5 w-7 bg-[#DE1A53] rounded-full transition-all duration-300 cursor-pointer"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ver testimonio 2" onclick="goToTestimonialSlide(1)" class="testimonial-dot h-2.5 w-2.5 bg-neutral-300 hover:bg-neutral-400 rounded-full transition-all duration-300 cursor-pointer"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ver testimonio 3" onclick="goToTestimonialSlide(2)" class="testimonial-dot h-2.5 w-2.5 bg-neutral-300 hover:bg-neutral-400 rounded-full transition-all duration-300 cursor-pointer"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ver testimonio 4" onclick="goToTestimonialSlide(3)" class="testimonial-dot h-2.5 w-2.5 bg-neutral-300 hover:bg-neutral-400 rounded-full transition-all duration-300 cursor-pointer"></button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ver testimonio 5" onclick="goToTestimonialSlide(4)" class="testimonial-dot h-2.5 w-2.5 bg-neutral-300 hover:bg-neutral-400 rounded-full transition-all duration-300 cursor-pointer"></button>
+          </div>
+        </div>
+
+        <!-- Featured Quote Testimonials Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Featured Testimonial 1 -->
+          <article class="bg-white border border-pink-100/80 rounded-3xl p-7 sm:p-8 shadow-[0_10px_30px_rgba(244,114,182,0.08)] hover:shadow-[0_14px_34px_rgba(244,114,182,0.14)] transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 mb-5" aria-label="5 de 5 estrellas">
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] italic text-neutral-700 leading-relaxed">
+                "Buscaba recetas que de verdad funcionaran para vender en vasos y este programa superó todas mis expectativas. Comencé vendiendo a mis vecinos y en dos semanas ya tenía pedidos para cumpleaños enteros. ¡Ya recuperé mi inversión de sobra!"
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-pink-50 flex items-center gap-3.5">
+              <img
+                src="./public/assets/testimonials/maribel_orellano.png"
+                alt="Maribel Orellano"
+                class="w-12 h-12 rounded-full object-cover shrink-0"
+              />
+              <div class="min-w-0">
+                <h3 class="font-sans font-bold text-[#4A1228] text-sm sm:text-base leading-tight truncate">Maribel Orellano</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-0.5 truncate">México</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Testimonial 2 -->
+          <article class="bg-white border border-pink-100/80 rounded-3xl p-7 sm:p-8 shadow-[0_10px_30px_rgba(244,114,182,0.08)] hover:shadow-[0_14px_34px_rgba(244,114,182,0.14)] transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 mb-5" aria-label="5 de 5 estrellas">
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] italic text-neutral-700 leading-relaxed">
+                "Siempre sentí que la repostería era para gente con mucho talento porque a mí todo se me quemaba o me quedaba seco. El paso a paso de este curso es tan detallado que por fin logré cheesecakes perfectos. ¡Mis hijos están encantados de verme emprender!"
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-pink-50 flex items-center gap-3.5">
+              <img
+                src="./public/assets/testimonials/laura_pichardo.png"
+                alt="Laura Pichardo"
+                class="w-12 h-12 rounded-full object-cover shrink-0"
+              />
+              <div class="min-w-0">
+                <h3 class="font-sans font-bold text-[#4A1228] text-sm sm:text-base leading-tight truncate">Laura Pichardo</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-0.5 truncate">Estados Unidos</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Testimonial 3 -->
+          <article class="bg-white border border-pink-100/80 rounded-3xl p-7 sm:p-8 shadow-[0_10px_30px_rgba(244,114,182,0.08)] hover:shadow-[0_14px_34px_rgba(244,114,182,0.14)] transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 mb-5" aria-label="5 de 5 estrellas">
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-[#F5C542] text-[#F5C542]"></i>
+              </div>
+              <p class="text-sm sm:text-[15px] italic text-neutral-700 leading-relaxed">
+                "Mil gracias por el soporte del docente. Cuando tuve dudas con el buttercream, en el grupo privado me corrigieron la temperatura de la mantequilla y me quedó espectacular. ¡Las plantillas de costos valen oro puro!"
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-pink-50 flex items-center gap-3.5">
+              <img
+                src="./public/assets/testimonials/marganith_cantillano.png"
+                alt="Marganith Cantillano"
+                class="w-12 h-12 rounded-full object-cover shrink-0"
+              />
+              <div class="min-w-0">
+                <h3 class="font-sans font-bold text-[#4A1228] text-sm sm:text-base leading-tight truncate">Marganith Cantillano</h3>
+                <p class="text-xs sm:text-sm text-neutral-400 mt-0.5 truncate">Costa Rica</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION (With interactive JavaScript accordion toggles) -->
+    <section class="bg-white py-20 md:py-24 relative">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        
+        <!-- Header Block -->
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-bold tracking-tight text-black leading-tight">
+            ¿Aún tienes dudas? Aquí te las resuelvo
+          </h2>
+        </div>
+
+        <!-- Accordion List -->
+        <div class="space-y-2.5 sm:space-y-4">
+          
+          <!-- FAQ 1 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="true">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿Cómo recibo el MegaPack?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-pink-100 text-pink-600">
+                <i data-lucide="chevron-up" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 500px; opacity: 1;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                Una vez que realices el pago, el acceso es de inmediato. Recibirás un enlace directo en tu correo electrónico para que puedas ver y descargar todo el material (los recetarios, guías y el Excel de costos) al instante.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="false">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿Necesito experiencia previa?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 0px; opacity: 0;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                No, absolutamente ninguna. Este MegaPack fue diseñado pensando en principiantes. Cada receta incluye el paso a paso detallado, consejos prácticos, utensilios necesarios y los secretos para que siempre te salgan perfectas desde el primer intento.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="false">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿Puedo verlo desde mi celular?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 0px; opacity: 0;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                ¡Sí! Todo el material viene en formato digital (PDFs interactivos de alta calidad y archivos compatibles) 100% optimizados para leerse de manera cómoda en celulares, tablets, computadoras o laptops. También puedes imprimirlos si lo prefieres.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="false">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿Cómo funcionan los bonos?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 0px; opacity: 0;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                Los 6 bonos exclusivos se añaden de forma 100% automática y totalmente GRATIS a tu pedido el día de hoy. No tienes que pagar nada adicional por ellos, se incluyen como un regalo especial para asegurar el éxito de tu emprendimiento.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="false">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿Cuánto tiempo tendré acceso?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 0px; opacity: 0;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                Tu acceso es de por vida. Esto significa que puedes descargar los archivos, guardarlos en tu dispositivo y consultarlos cuantas veces quieras, hoy, mañana o dentro de unos años. No hay cuotas mensuales ni cobros futuros.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="false">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿La compra es segura?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 0px; opacity: 0;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                Sí, es 100% segura. El proceso de pago es administrado por plataformas de alta seguridad
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="faq-item border border-pink-100 rounded-xl sm:rounded-2xl overflow-hidden shadow-sm transition-all duration-300 bg-white" data-open="false">
+            <button
+              onclick="toggleFaq(this)"
+              class="w-full flex items-center justify-between p-3.5 sm:p-5 text-left font-sans font-bold text-neutral-800 hover:text-pink-600 transition-colors duration-200 gap-3 sm:gap-4 cursor-pointer"
+            >
+              <span class="text-[13px] sm:text-base font-semibold sm:font-bold leading-tight">¿Cuál es el valor en mi moneda local?</span>
+              <div class="faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              </div>
+            </button>
+            <div class="faq-answer-container overflow-hidden bg-rose-50/20" style="max-height: 0px; opacity: 0;">
+              <div class="px-3.5 pb-3.5 pt-0 sm:px-5 sm:pb-5 sm:pt-0 border-t border-pink-50 text-[12px] sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+                Al momento de hacer clic en los botones de compra e ir a la página de pago, el sistema detectará tu país y convertirá de forma automática el precio a tu moneda local exacta con las opciones de pago de tu país.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- EMERGENCY FOOTER -->
+    <footer class="bg-neutral-900 text-white relative pt-20 pb-12 overflow-hidden border-t border-neutral-800">
+      <!-- Visual background accents -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 relative text-center">
+        
+        <!-- Urgent upper badge -->
+        <span class="inline-block bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+          🚨 Última Oportunidad
+        </span>
+
+        <!-- Big headline -->
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-sans font-black text-white tracking-tight leading-tight">
+          Emprende y gana dinero <br class="hidden sm:inline" />
+          vendiendo postres desde casa sin utensilios costosos
+        </h2>
+        
+        <p class="text-white mt-4 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          Todos mis recetarios fáciles para emprender y comenzar a vender postres deliciosos desde tu hogar hoy mismo!
         </p>
+
+        <!-- Final Price Tag -->
+        <div class="mt-8 mb-6 inline-flex flex-col items-center justify-center bg-neutral-800/80 border border-neutral-700/60 p-5 sm:p-6 rounded-2xl">
+          <span class="text-pink-400 text-sm sm:text-base font-black uppercase tracking-widest">TODO POR SÓLO</span>
+          <div class="flex items-baseline gap-1.5 mt-2 text-pink-400">
+            <span class="text-xl sm:text-2xl font-black">solo</span>
+            <span class="text-4xl sm:text-5xl md:text-6xl font-sans font-black text-white">$14,90</span>
+            <span class="text-base sm:text-lg font-black uppercase">USD</span>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <div class="max-w-sm mx-auto">
+          <button
+            onclick="redirectToAffiliateCheckout()"
+            id="cta-footer"
+            class="w-full bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-700 hover:to-rose-600 text-white font-extrabold py-4 rounded-[20px] shadow-lg shadow-pink-500/10 hover:shadow-xl hover:shadow-pink-500/20 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 text-center text-sm sm:text-base uppercase tracking-wider cursor-pointer"
+          >
+            QUIERO ACCEDER AHORA
+          </button>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="flex flex-col items-center justify-center mt-8 max-w-md mx-auto w-full">
+          <span class="text-pink-400 font-sans font-extrabold tracking-[0.12em] text-center text-[11px] sm:text-xs mb-3">
+            LA OFERTA TERMINA EN:
+          </span>
+          <div class="flex items-center justify-center gap-2.5">
+            <div class="flex flex-col items-center gap-1">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#DE1A53] rounded-xl flex items-center justify-center shadow-[0_4px_8px_rgba(222,26,83,0.25)] border-b-[3px] border-[#b0103c]">
+                <span id="footer-timer-hours" class="text-xl sm:text-2xl font-sans font-black text-white tracking-tight">02</span>
+              </div>
+              <span class="text-[8px] sm:text-[9px] font-bold text-white uppercase tracking-widest">Horas</span>
+            </div>
+            <span class="text-base sm:text-lg font-black text-[#DE1A53] self-start mt-2">:</span>
+            <div class="flex flex-col items-center gap-1">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#DE1A53] rounded-xl flex items-center justify-center shadow-[0_4px_8px_rgba(222,26,83,0.25)] border-b-[3px] border-[#b0103c]">
+                <span id="footer-timer-minutes" class="text-xl sm:text-2xl font-sans font-black text-white tracking-tight">59</span>
+              </div>
+              <span class="text-[8px] sm:text-[9px] font-bold text-white uppercase tracking-widest">Min</span>
+            </div>
+            <span class="text-base sm:text-lg font-black text-[#DE1A53] self-start mt-2">:</span>
+            <div class="flex flex-col items-center gap-1">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 bg-[#DE1A53] rounded-xl flex items-center justify-center shadow-[0_4px_8px_rgba(222,26,83,0.25)] border-b-[3px] border-[#b0103c]">
+                <span id="footer-timer-seconds" class="text-xl sm:text-2xl font-sans font-black text-white tracking-tight">59</span>
+              </div>
+              <span class="text-[8px] sm:text-[9px] font-bold text-white uppercase tracking-widest">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout Trust Badges -->
+        <div class="mt-6 flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-neutral-400 font-semibold uppercase tracking-wider">
+          <div class="flex items-center gap-1.5 text-emerald-400">
+            <i data-lucide="shield-check" class="w-4 h-4 stroke-[2.5]"></i>
+            <span>Compra Protegida</span>
+          </div>
+          <span>•</span>
+          <span>Acceso inmediato</span>
+          <span>•</span>
+          <span>Garantía de 7 días</span>
+          <span>•</span>
+          <span>Compatible con celular y PC</span>
+        </div>
+
+        <!-- Secure payment logos -->
+        <div class="mt-8 flex justify-center items-center select-none max-w-[280px] mx-auto">
+          <img
+            src="https://lh3.googleusercontent.com/d/1s2vMkqEYV653nBBufdwasSvnfGNIxsRc"
+            alt="Compra Segura"
+            class="w-full h-auto object-contain mx-auto"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+
+        <!-- Copyright info -->
+        <div class="mt-16 pt-8 border-t border-neutral-800/80 text-xs text-neutral-500 text-center">
+          <p>© 2026 - Todos los derechos reservados.</p>
+        </div>
+
+      </div>
     </footer>
 
-    <!-- Vanilla JS Interactivity -->
-    <script>
-        // 1. COUNTDOWN TIMER (Persisted in localStorage; stays at 00:00:00 once expired until browser data is cleared)
-        (function() {
-            const hours24InMs = 24 * 3600 * 1000;
-            const storageKey = "pastry_offer_deadline_v2";
-            let targetTime = NaN;
+  </main>
 
-            try {
-                const stored = window.localStorage.getItem(storageKey);
-                if (stored !== null) {
-                    const parsed = parseInt(stored, 10);
-                    if (!isNaN(parsed)) {
-                        targetTime = parsed;
-                    }
-                }
-                if (isNaN(targetTime)) {
-                    targetTime = Date.now() + hours24InMs;
-                    window.localStorage.setItem(storageKey, targetTime.toString());
-                }
-            } catch (e) {
-                targetTime = Date.now() + hours24InMs;
-            }
+  <!-- INTERACTIVE FUNCTIONALITY SCRIPTS -->
+  <script>
+    // Smooth scroll to offer/pricing section
+    function scrollToPricing() {
+      const element = document.getElementById("pricing-section");
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
 
-            let timerInterval = null;
+    // Redirect directly to Hotmart Checkout
+    function redirectToCheckout() {
+      window.location.href = "https://pay.hotmart.com/Y106546858K?checkoutMode=10";
+    }
 
-            function renderTime(formattedH, formattedM, formattedS) {
-                const timeString = formattedH + ":" + formattedM + ":" + formattedS;
+    // Redirect to Affiliate Checkout
+    function redirectToAffiliateCheckout() {
+      window.location.href = "https://pay.hotmart.com/Y106546858K?checkoutMode=10";
+    }
 
-                const topTimer = document.getElementById("top-timer");
-                if (topTimer) {
-                    topTimer.textContent = timeString;
-                }
+    // Initializer on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Create Lucide icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
 
-                document.querySelectorAll(".version-timer").forEach(function(el) {
-                    if (el) el.textContent = timeString;
-                });
+      // 2. Setup persistent countdown target (3h)
+      initCountdown();
 
-                const elH = document.getElementById("timer-hours");
-                if (elH) elH.textContent = formattedH;
-                const elM = document.getElementById("timer-minutes");
-                if (elM) elM.textContent = formattedM;
-                const elS = document.getElementById("timer-seconds");
-                if (elS) elS.textContent = formattedS;
-            }
+      // 3. Setup WhatsApp testimonials slider touch swipe
+      initTestimonialSliderSwipe();
+    });
 
-            function updateTimer() {
-                try {
-                    const difference = targetTime - Date.now();
+    // WhatsApp Testimonials Slider controls with gentle auto-advance
+    let currentTestimonialSlide = 0;
+    const totalTestimonialSlides = 5;
+    let testimonialAutoTimer = null;
+    let testimonialResumeTimer = null;
+    let isTestimonialPaused = false;
 
-                    if (difference <= 0) {
-                        renderTime("00", "00", "00");
-                        if (timerInterval !== null) {
-                            clearInterval(timerInterval);
-                            timerInterval = null;
-                        }
-                        return true;
-                    }
-
-                    const totalSeconds = Math.floor(difference / 1000);
-                    const formattedH = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
-                    const formattedM = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
-                    const formattedS = String(totalSeconds % 60).padStart(2, "0");
-
-                    renderTime(formattedH, formattedM, formattedS);
-                    return false;
-                } catch (err) {
-                    console.error("Timer update error:", err);
-                    return false;
-                }
-            }
-
-            const alreadyExpired = updateTimer();
-            if (!alreadyExpired) {
-                timerInterval = setInterval(updateTimer, 1000);
-            }
-        })();
-
-        // 2. FAQ ACCORDION INTERACTIVITY
-        let activeFaqIndex = 0; // First FAQ open by default
-
-        function toggleFaq(idx) {
-            const totalFaqs = 6;
-            const isClosing = (activeFaqIndex === idx);
-
-            for (let i = 0; i < totalFaqs; i++) {
-                const answerEl = document.getElementById('faq-answer-' + i);
-                const toggleEl = document.getElementById('faq-toggle-' + i);
-
-                if (!answerEl || !toggleEl) continue;
-
-                if (i === idx && !isClosing) {
-                    // Open clicked FAQ
-                    answerEl.classList.remove('hidden');
-                    answerEl.classList.add('block');
-                    toggleEl.textContent = '×';
-                    toggleEl.classList.remove('text-[#D84A75]/60');
-                    toggleEl.classList.add('text-[#D84A75]');
-                } else {
-                    // Close other FAQs (or close clicked FAQ if already open)
-                    answerEl.classList.add('hidden');
-                    answerEl.classList.remove('block');
-                    toggleEl.textContent = '+';
-                    toggleEl.classList.add('text-[#D84A75]/60');
-                    toggleEl.classList.remove('text-[#D84A75]');
-                }
-            }
-
-            activeFaqIndex = isClosing ? null : idx;
+    function startTestimonialAutoplay() {
+      stopTestimonialAutoplay();
+      testimonialAutoTimer = setInterval(() => {
+        if (!isTestimonialPaused) {
+          currentTestimonialSlide =
+            currentTestimonialSlide === totalTestimonialSlides - 1 ? 0 : currentTestimonialSlide + 1;
+          updateTestimonialSlider();
         }
-    </script>
+      }, 4500);
+    }
+
+    function stopTestimonialAutoplay() {
+      if (testimonialAutoTimer) {
+        clearInterval(testimonialAutoTimer);
+        testimonialAutoTimer = null;
+      }
+    }
+
+    function pauseTestimonialTemporarily(delay = 6000) {
+      isTestimonialPaused = true;
+      if (testimonialResumeTimer) {
+        clearTimeout(testimonialResumeTimer);
+      }
+      testimonialResumeTimer = setTimeout(() => {
+        isTestimonialPaused = false;
+      }, delay);
+    }
+
+    function updateTestimonialSlider() {
+      const track = document.getElementById("testimonial-slider-track");
+      if (track) {
+        track.style.transform = `translateX(-${currentTestimonialSlide * 100}%)`;
+      }
+      const dots = document.querySelectorAll(".testimonial-dot");
+      dots.forEach((dot, idx) => {
+        const isActive = idx === currentTestimonialSlide;
+        dot.setAttribute("aria-selected", isActive ? "true" : "false");
+        dot.className = isActive
+          ? "testimonial-dot h-2.5 w-7 bg-[#DE1A53] rounded-full transition-all duration-300 cursor-pointer"
+          : "testimonial-dot h-2.5 w-2.5 bg-neutral-300 hover:bg-neutral-400 rounded-full transition-all duration-300 cursor-pointer";
+      });
+    }
+
+    function prevTestimonialSlide() {
+      pauseTestimonialTemporarily();
+      currentTestimonialSlide =
+        currentTestimonialSlide === 0 ? totalTestimonialSlides - 1 : currentTestimonialSlide - 1;
+      updateTestimonialSlider();
+    }
+
+    function nextTestimonialSlide() {
+      pauseTestimonialTemporarily();
+      currentTestimonialSlide =
+        currentTestimonialSlide === totalTestimonialSlides - 1 ? 0 : currentTestimonialSlide + 1;
+      updateTestimonialSlider();
+    }
+
+    function goToTestimonialSlide(index) {
+      pauseTestimonialTemporarily();
+      currentTestimonialSlide = index;
+      updateTestimonialSlider();
+    }
+
+    function initTestimonialSliderSwipe() {
+      const wrapper = document.getElementById("testimonial-slider-wrapper");
+      const viewport = document.getElementById("testimonial-slider-viewport");
+      if (wrapper) {
+        wrapper.addEventListener("mouseenter", () => {
+          if (testimonialResumeTimer) clearTimeout(testimonialResumeTimer);
+          isTestimonialPaused = true;
+        });
+        wrapper.addEventListener("mouseleave", () => {
+          isTestimonialPaused = false;
+        });
+      }
+
+      if (viewport) {
+        let touchStartX = null;
+
+        viewport.addEventListener("touchstart", (e) => {
+          touchStartX = e.touches[0].clientX;
+          if (testimonialResumeTimer) clearTimeout(testimonialResumeTimer);
+          isTestimonialPaused = true;
+        }, { passive: true });
+
+        viewport.addEventListener("touchend", (e) => {
+          if (touchStartX !== null) {
+            const diff = touchStartX - e.changedTouches[0].clientX;
+            if (diff > 45) {
+              currentTestimonialSlide =
+                currentTestimonialSlide === totalTestimonialSlides - 1 ? 0 : currentTestimonialSlide + 1;
+              updateTestimonialSlider();
+            } else if (diff < -45) {
+              currentTestimonialSlide =
+                currentTestimonialSlide === 0 ? totalTestimonialSlides - 1 : currentTestimonialSlide - 1;
+              updateTestimonialSlider();
+            }
+          }
+          touchStartX = null;
+          pauseTestimonialTemporarily();
+        }, { passive: true });
+      }
+
+      startTestimonialAutoplay();
+    }
+
+    // FAQ Accordion Toggle Interaction
+    function toggleFaq(button) {
+      const faqItem = button.closest(".faq-item");
+      const answerContainer = faqItem.querySelector(".faq-answer-container");
+      const iconContainer = faqItem.querySelector(".faq-icon-container");
+      const isAlreadyOpen = faqItem.getAttribute("data-open") === "true";
+
+      // Close all other FAQ items
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        if (item !== faqItem) {
+          item.setAttribute("data-open", "false");
+          const otherAns = item.querySelector(".faq-answer-container");
+          otherAns.style.maxHeight = "0px";
+          otherAns.style.opacity = "0";
+          const otherIcon = item.querySelector(".faq-icon-container");
+          otherIcon.className = "faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400";
+          // Update icon to chevron-down
+          const iconEl = otherIcon.querySelector("i");
+          if (iconEl) iconEl.setAttribute("data-lucide", "chevron-down");
+        }
+      });
+
+      // Toggle clicked item
+      if (isAlreadyOpen) {
+        faqItem.setAttribute("data-open", "false");
+        answerContainer.style.maxHeight = "0px";
+        answerContainer.style.opacity = "0";
+        iconContainer.className = "faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-neutral-50 text-neutral-400";
+        const iconEl = iconContainer.querySelector("i");
+        if (iconEl) iconEl.setAttribute("data-lucide", "chevron-down");
+      } else {
+        faqItem.setAttribute("data-open", "true");
+        answerContainer.style.maxHeight = "500px";
+        answerContainer.style.opacity = "1";
+        iconContainer.className = "faq-icon-container p-1 sm:p-1.5 rounded-full shrink-0 bg-pink-100 text-pink-600";
+        const iconEl = iconContainer.querySelector("i");
+        if (iconEl) iconEl.setAttribute("data-lucide", "chevron-up");
+      }
+
+      // Refresh Lucide icons inside containers
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Persistent 3h Countdown Timer logic
+    function initCountdown() {
+      const storageKey = "offer_target_timestamp_3h";
+
+      function updateTimer() {
+        let targetTime = localStorage.getItem(storageKey);
+        const now = Date.now();
+
+        if (!targetTime || isNaN(parseInt(targetTime, 10)) || parseInt(targetTime, 10) <= now) {
+          const newTarget = now + 3 * 60 * 60 * 1000;
+          localStorage.setItem(storageKey, newTarget.toString());
+          targetTime = newTarget;
+        } else {
+          targetTime = parseInt(targetTime, 10);
+        }
+
+        let diff = Math.floor((targetTime - now) / 1000);
+        if (diff < 0) diff = 0;
+
+        const hours = Math.floor(diff / 3600);
+        const minutes = Math.floor((diff % 3600) / 60);
+        const seconds = diff % 60;
+
+        const hStr = hours.toString().padStart(2, "0");
+        const mStr = minutes.toString().padStart(2, "0");
+        const sStr = seconds.toString().padStart(2, "0");
+
+        // Offer section timer elements
+        const timerH = document.getElementById("timer-hours");
+        const timerM = document.getElementById("timer-minutes");
+        const timerS = document.getElementById("timer-seconds");
+        if (timerH) timerH.textContent = hStr;
+        if (timerM) timerM.textContent = mStr;
+        if (timerS) timerS.textContent = sStr;
+
+        // Footer section timer elements
+        const footerH = document.getElementById("footer-timer-hours");
+        const footerM = document.getElementById("footer-timer-minutes");
+        const footerS = document.getElementById("footer-timer-seconds");
+        if (footerH) footerH.textContent = hStr;
+        if (footerM) footerM.textContent = mStr;
+        if (footerS) footerS.textContent = sStr;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+  </script>
 </body>
 </html>
